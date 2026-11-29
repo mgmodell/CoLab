@@ -6,8 +6,8 @@ gem. Push notifications are currently sent for:
 * Weekly check-in / pending-activity reminders (`AdministrativeMailer.send_reminder_emails`)
 * Bingo! candidate review completed (`AdministrativeMailer.notify_availability`)
 
-Users with no registered device are simply skipped. Credentials are configured
-in `config/push.yml` from environment variables. After pulling this change run
+Users with no registered device are simply skipped. Credentials are stored in Rails
+encrypted credentials (`bin/rails credentials:edit`) and read by `config/push.yml`. After pulling this change run
 `bundle install` and `rails db:migrate`.
 
 ## Registering a device
@@ -22,11 +22,17 @@ The native app, once the user is signed in, calls (JSON, with the usual auth hea
 1. In the Apple Developer portal, enable the **Push Notifications** capability for your App ID.
 2. Create an APNs **Auth Key** (Keys → +, tick Apple Push Notifications service). Download the `.p8` file once.
 3. Note the **Key ID** and your **Team ID**, plus the app **Bundle ID**.
-4. Set environment variables:
-   * `APNS_KEY_ID` – Key ID
-   * `APNS_ENCRYPTION_KEY` – contents of the `.p8` file (newlines may be written as `\n`)
-   * `APPLE_TEAM_ID` – Team ID
-   * `APPLE_BUNDLE_ID` – Bundle ID (the APNs topic)
+4. Add to Rails credentials:
+   ```yaml
+   apple_push:
+     key_id: <Key ID>
+     encryption_key: |
+       -----BEGIN PRIVATE KEY-----
+       ...contents of the .p8 file...
+       -----END PRIVATE KEY-----
+     team_id: <Team ID>
+     bundle_id: <Bundle ID, the APNs topic>
+   ```
 5. In Xcode add the *Push Notifications* capability, request permission with
    `UNUserNotificationCenter`, call `registerForRemoteNotifications()`, and send the
    hex device token to the endpoint above with `platform: "apple"`.
@@ -37,9 +43,13 @@ The native app, once the user is signed in, calls (JSON, with the usual auth hea
 1. Create a project in the [Firebase console](https://console.firebase.google.com) and add your Android app (package name).
 2. Add `google-services.json` to the app and the Firebase Messaging SDK dependency.
 3. In Project settings → Service accounts, **Generate new private key** (JSON).
-4. Set environment variables:
-   * `FCM_PROJECT_ID` – Firebase project id
-   * `FCM_SERVICE_ACCOUNT_JSON` – the full contents of the service-account JSON
+4. Add to Rails credentials:
+   ```yaml
+   firebase:
+     project_id: <Firebase project id>
+     service_account_json: |
+       { ...the full service-account JSON... }
+   ```
 5. In the app, obtain the token with `FirebaseMessaging.getInstance().token` (and in `onNewToken`)
    and send it to the endpoint above with `platform: "google"`. On Android 13+ request the
    `POST_NOTIFICATIONS` runtime permission.
