@@ -2,15 +2,15 @@
 shared:
   apple: &apple
     # Token authentication (.p8 key) from the Apple Developer portal
-    key_id: <%= ENV['APNS_KEY_ID'] %>
-    encryption_key: <%= ENV['APNS_ENCRYPTION_KEY']&.gsub('\n', "\n") %>
-    team_id: <%= ENV['APPLE_TEAM_ID'] %>
-    topic: <%= ENV['APPLE_BUNDLE_ID'] %>
+    key_id: <%= Rails.application.credentials.dig(:apple_push, :key_id) %>
+    encryption_key: <%= Rails.application.credentials.dig(:apple_push, :encryption_key).to_json %>
+    team_id: <%= Rails.application.credentials.dig(:apple_push, :team_id) %>
+    topic: <%= Rails.application.credentials.dig(:apple_push, :bundle_id) %>
     application_name: CoLab
   firebase: &firebase
     # Firebase service account (FCM HTTP v1)
-    encryption_key: <%= ENV['FCM_SERVICE_ACCOUNT_JSON'] %>
-    project_id: <%= ENV['FCM_PROJECT_ID'] %>
+    encryption_key: <%= Rails.application.credentials.dig(:firebase, :service_account_json).to_json %>
+    project_id: <%= Rails.application.credentials.dig(:firebase, :project_id) %>
 
 production:
   apple:
