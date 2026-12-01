@@ -56,11 +56,12 @@ flags_seed() {
   } > "$store"
 
   for id in "${CHALLENGE_ORDER[@]}"; do
-    # Real-app rooms (easy-sqli, easy-idor) have a FIXED flag planted in the live
+    # Real-app rooms (easy-sqli, med-cmdinj, ...) have a FIXED flag planted in the live
     # CoLab DB by CTF/lab-setup/, so theirs must match exactly - not be randomized.
     case "$id" in
       easy-idor-url) flag="CoLab{IDOR_RECORDS_2026}" ;;
-      easy-idor)     flag="CoLab{IDOR_FLAG_2026}" ;;
+      easy-sqli)     flag="CoLab{SQLI_LOGIN_2026}" ;;
+      med-cmdinj)    flag="CoLab{CMD_INJECT_2026}" ;;
       easy-xss)      flag="CoLab{XSS_STORED_2026}" ;;
       easy-verbose)  flag="CoLab{VERBOSE_SECRETS_2026}" ;;
       med-bac)       flag="CoLab{BAC_RESEARCHER_2026}" ;;
