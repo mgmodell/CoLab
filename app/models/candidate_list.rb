@@ -33,13 +33,14 @@ class CandidateList < ApplicationRecord
     performance = 0
     if bingo_game.reviewed
       if cached_performance.nil?
-        candidates.joins( :candidate_feedback, :concept ).completed
+        candidates.joins( :candidate_feedback ).includes( :concept ).completed
                   .group( :concept ).maximum( 'candidate_feedbacks.credit' )
                   .each do | concept_max |
                     performance += concept_max[1]
         end
         expected_count_local = expected_count
-        performance = [performance, expected_count_local].min / expected_count_local
+        max_performance = expected_count_local * 100 # 100 because the maximum credit is 100
+        performance = [performance, max_performance].min / expected_count_local
         self.cached_performance = performance
         save
       end

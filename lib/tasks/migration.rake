@@ -14,6 +14,17 @@ namespace :migratify do
     end
   end
 
+  desc 'Update performance caches for candidate lists'
+  task update_performance_caches: :environment do
+    BingoGame.joins( :candidate_lists ).where( candidate_lists: { cached_performance: 1 } ).distinct.each do |bg|
+      bg.candidate_lists.each do |cl|
+        cl.cached_performance = nil
+        cl.performance
+        cl.save
+      end
+    end
+  end
+
   desc 'Updating the rails counter caches'
   task update_counters: :environment do
     ActiveRecord::Base.transaction do
