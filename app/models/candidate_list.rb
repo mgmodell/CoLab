@@ -39,7 +39,7 @@ class CandidateList < ApplicationRecord
                     performance += concept_max[1]
         end
         expected_count_local = expected_count
-        performance = [performance, expected_count_local].min / expected_count_local
+        performance = expected_count_local.zero? ? 0 : [performance / expected_count_local, 100].min
         self.cached_performance = performance
         save
       end

@@ -110,3 +110,26 @@ end
 Then( 'the bingo project is empty' ) do
   @bingo.project.should be_nil
 end
+
+Given( 'the Bingo! has reviewed candidate list performance data' ) do
+  @bingo.update!( individual_count: 2 )
+  student = @users.min_by { | user | user.last_name.downcase }
+  @performance_student = student
+  list = @bingo.candidate_lists.create!( user: student, is_group: false )
+  first_concept = Concept.create!( name: 'Privacy' )
+  second_concept = Concept.create!( name: 'Security' )
+
+  [[first_concept, 1], [first_concept, 2], [second_concept, 2]].each_with_index do | ( concept, feedback_id ), index |
+    Candidate.create!( candidate_list: list, user: student, concept: concept,
+                       candidate_feedback: CandidateFeedback.find( feedback_id ),
+                       term: "Term #{index}", definition: 'A definition' )
+  end
+  @bingo.update!( reviewed: true )
+end
+
+Then( 'the reviewed candidate list performance is shown' ) do
+  page.should have_content( 'Average score: 9.38%' )
+  within( find( 'tr', text: @performance_student.informal_name( false ) ) ) do
+    page.should have_selector( 'td', text: /\A75\z/ )
+  end
+end
