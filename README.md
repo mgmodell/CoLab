@@ -104,40 +104,17 @@ Run `./buildContainers.sh -h` for a full list of options.
 > - `docker-compose.macos.yml` on macOS rootless Podman
 > - base `docker-compose.yml` otherwise
 
-#### Rootless Podman in WSL — non-interactive authentication error
+#### Rootless Podman inside WSL
 
-If VS Code fails with `sd-bus call: Access denied` / `interactive authentication`
-while building or starting containers, rootless Podman may be using the systemd
-cgroup manager without a usable user session. `buildContainers.sh` can use
-`--cgroup-manager=cgroupfs` for its own builds, but that flag does not apply to
-the separate `podman-compose` commands launched by VS Code.
+When Podman runs inside a WSL2 Linux distribution, use the Linux rootless
+override (selected automatically by `configureDevcontainer.sh`). It sets
+`userns_mode: keep-id`, so the container user can write to the bind-mounted
+source tree. After changing the compose selection, run **Dev Containers:
+Rebuild and Reopen in Container**.
 
-For an affected WSL installation, configure rootless Podman to use cgroupfs in
-the Linux environment and user account where VS Code runs Podman. Edit
-`~/.config/containers/containers.conf` (create the directory and file if needed)
-and add the following setting, merging it into the existing `[engine]` section
-if there is one:
-
-```toml
-[engine]
-cgroup_manager = "cgroupfs"
-```
-
-This changes the default for **all** Podman commands for that user, not just
-CoLab. Keep any existing settings in the file. Verify the setting with
-`podman info --format '{{.Host.CgroupManager}}'`, which should print `cgroupfs`,
-without a warning that Podman is falling back from systemd, then retry
-**Dev Containers: Rebuild and Reopen in Container**. Alternatively, restore a
-working systemd user session if you prefer the systemd cgroup manager.
-
-##### Rootless Podman in WSL — `netavark: nftables error`
-
-If starting the containers fails with `netavark: nftables error: "nft" did not
-return successfully while applying ruleset`, the WSL kernel does not support
-netavark's nftables firewall driver. (The accompanying `failed to move the
-rootless netns pasta process to the systemd user.slice` message is only a
-warning caused by the missing systemd user session.) Switch netavark to the
-iptables driver by extending the same `~/.config/containers/containers.conf`:
+For the Fedora 43 WSL setup confirmed working with this project (Podman 5.8 and
+netavark 1.17), the host user's `~/.config/containers/containers.conf` also
+uses:
 
 ```toml
 [engine]
@@ -145,10 +122,20 @@ cgroup_manager = "cgroupfs"
 env = ["NETAVARK_FW=iptables"]
 ```
 
-Make sure `iptables` is installed in the WSL distribution (Fedora:
-`sudo dnf install iptables-nft`), then run `podman system migrate` and retry
-**Dev Containers: Rebuild and Reopen in Container**. As above, this applies to
-all Podman commands for that user.
+Merge these options into any existing `[engine]` section; this configuration
+applies to that user's Podman commands, not only CoLab. The iptables firewall
+driver is version-dependent: this setting was confirmed with netavark 1.17, but
+netavark 2.0 and later no longer support that driver. Do not apply it to newer
+netavark versions without checking their supported firewall drivers.
+
+The WSL distribution must also provide a systemd user session when Podman
+reports that it cannot connect to `/run/user/<uid>/bus` while starting
+`aardvark-dns`. See Microsoft's [WSL systemd
+documentation](https://learn.microsoft.com/windows/wsl/systemd) for enabling
+systemd in the distribution. If a failed Compose startup leaves containers
+that block recreation, run `podman-compose --project-name devenv -f
+containers/dev_env/docker-compose.yml down` from the repository root (do not
+add `-v` if you want to keep volumes), then rebuild the devcontainer.
 
 #### Windows (PowerShell)
 ```powershell
