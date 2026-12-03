@@ -621,9 +621,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rspack/dev-server@npm:^2.2.2":
-  version: 2.2.2
-  resolution: "@rspack/dev-server@npm:2.2.2"
+"@rspack/dev-server@npm:^2.2.3":
+  version: 2.2.3
+  resolution: "@rspack/dev-server@npm:2.2.3"
   dependencies:
     "@rspack/dev-middleware": "npm:^2.0.6"
   peerDependencies:
@@ -632,7 +632,7 @@ __metadata:
   peerDependenciesMeta:
     selfsigned:
       optional: true
-  checksum: 10c0/cb9f03cf6645805bac79ff4b05086477c6d1b4c388796862afe45abddbdbe49e24cb8af802e2c6e85f8f0d98ae80fd7ec55e7bdcd409a58757ea1ed7a9ee5c1d
+  checksum: 10c0/c59b554fd22b5ca311ddd1952f0e439135da24097ca59da55fd4b59e44a243628db77f072cb726fdfad716898df9586c693f58c9fb5fe8e88447c7ae1232e291
   languageName: node
   linkType: hard
 
@@ -1636,7 +1636,7 @@ __metadata:
     "@reduxjs/toolkit": "npm:^2.15.0"
     "@rspack/cli": "npm:^2.3.4"
     "@rspack/core": "npm:^2.3.4"
-    "@rspack/dev-server": "npm:^2.2.2"
+    "@rspack/dev-server": "npm:^2.2.3"
     "@rspack/plugin-react-refresh": "npm:^2.0.3"
     "@swc/core": "npm:^1.16.22"
     "@types/d3-array": "npm:^3.2.2"
