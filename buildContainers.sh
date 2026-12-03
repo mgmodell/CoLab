@@ -44,6 +44,8 @@ BUILD_OPTS="--format docker"
 PODMAN="podman"
 if [ "$(id -u)" -ne 0 ] && ! systemctl --user is-system-running >/dev/null 2>&1; then
   PODMAN="podman --cgroup-manager=cgroupfs"
+  echo "Using cgroupfs for this build only. VS Code's Podman Compose commands may need"
+  echo "host-side configuration too; see 'Rootless Podman in WSL' in README.md."
 fi
 DEV_ONLY=false
 TEST_ONLY=false

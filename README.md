@@ -104,6 +104,32 @@ Run `./buildContainers.sh -h` for a full list of options.
 > - `docker-compose.macos.yml` on macOS rootless Podman
 > - base `docker-compose.yml` otherwise
 
+#### Rootless Podman in WSL — non-interactive authentication error
+
+If VS Code fails with `sd-bus call: Access denied` / `interactive authentication`
+while building or starting containers, rootless Podman may be using the systemd
+cgroup manager without a usable user session. `buildContainers.sh` can use
+`--cgroup-manager=cgroupfs` for its own builds, but that flag does not apply to
+the separate `podman-compose` commands launched by VS Code.
+
+For an affected WSL installation, configure rootless Podman to use cgroupfs in
+the Linux environment and user account where VS Code runs Podman. Edit
+`~/.config/containers/containers.conf` (create the directory and file if needed)
+and add the following setting, merging it into the existing `[engine]` section
+if there is one:
+
+```toml
+[engine]
+cgroup_manager = "cgroupfs"
+```
+
+This changes the default for **all** Podman commands for that user, not just
+CoLab. Keep any existing settings in the file. Verify the setting with
+`podman info --format '{{.Host.CgroupManager}}'`, which should print `cgroupfs`,
+without a warning that Podman is falling back from systemd, then retry
+**Dev Containers: Rebuild and Reopen in Container**. Alternatively, restore a
+working systemd user session if you prefer the systemd cgroup manager.
+
 #### Windows (PowerShell)
 ```powershell
 .\buildContainers.ps1 -Both
