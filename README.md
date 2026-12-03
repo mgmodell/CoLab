@@ -100,9 +100,42 @@ Run `./buildContainers.sh -h` for a full list of options.
 > `./configureDevcontainer.sh` before building images. It detects
 > `podman info --format '{{.Host.Security.Rootless}}'` and host OS, then updates
 > `.devcontainer/devcontainer.json` to include:
-> - `docker-compose.rootless.yml` on Linux rootless Podman
+> - `docker-compose.rootless.yml` on Linux rootless Podman (including Podman run inside a WSL2 distro)
 > - `docker-compose.macos.yml` on macOS rootless Podman
 > - base `docker-compose.yml` otherwise
+
+#### Rootless Podman inside WSL
+
+When Podman runs inside a WSL2 Linux distribution, use the Linux rootless
+override (selected automatically by `configureDevcontainer.sh`). It sets
+`userns_mode: keep-id`, so the container user can write to the bind-mounted
+source tree. After changing the compose selection, run **Dev Containers:
+Rebuild and Reopen in Container**.
+
+For the Fedora 43 WSL setup confirmed working with this project (Podman 5.8 and
+netavark 1.17), the host user's `~/.config/containers/containers.conf` also
+uses:
+
+```toml
+[engine]
+cgroup_manager = "cgroupfs"
+env = ["NETAVARK_FW=iptables"]
+```
+
+Merge these options into any existing `[engine]` section; this configuration
+applies to that user's Podman commands, not only CoLab. The iptables firewall
+driver is version-dependent: this setting was confirmed with netavark 1.17, but
+netavark 2.0 and later no longer support that driver. Do not apply it to newer
+netavark versions without checking their supported firewall drivers.
+
+The WSL distribution must also provide a systemd user session when Podman
+reports that it cannot connect to `/run/user/<uid>/bus` while starting
+`aardvark-dns`. See Microsoft's [WSL systemd
+documentation](https://learn.microsoft.com/windows/wsl/systemd) for enabling
+systemd in the distribution. If a failed Compose startup leaves containers
+that block recreation, run `podman-compose --project-name devenv -f
+containers/dev_env/docker-compose.yml down` from the repository root (do not
+add `-v` if you want to keep volumes), then rebuild the devcontainer.
 
 #### Windows (PowerShell)
 ```powershell
