@@ -130,6 +130,26 @@ without a warning that Podman is falling back from systemd, then retry
 **Dev Containers: Rebuild and Reopen in Container**. Alternatively, restore a
 working systemd user session if you prefer the systemd cgroup manager.
 
+##### Rootless Podman in WSL — `netavark: nftables error`
+
+If starting the containers fails with `netavark: nftables error: "nft" did not
+return successfully while applying ruleset`, the WSL kernel does not support
+netavark's nftables firewall driver. (The accompanying `failed to move the
+rootless netns pasta process to the systemd user.slice` message is only a
+warning caused by the missing systemd user session.) Switch netavark to the
+iptables driver by extending the same `~/.config/containers/containers.conf`:
+
+```toml
+[engine]
+cgroup_manager = "cgroupfs"
+env = ["NETAVARK_FW=iptables"]
+```
+
+Make sure `iptables` is installed in the WSL distribution (Fedora:
+`sudo dnf install iptables-nft`), then run `podman system migrate` and retry
+**Dev Containers: Rebuild and Reopen in Container**. As above, this applies to
+all Podman commands for that user.
+
 #### Windows (PowerShell)
 ```powershell
 .\buildContainers.ps1 -Both
