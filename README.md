@@ -100,7 +100,7 @@ Run `./buildContainers.sh -h` for a full list of options.
 > `./configureDevcontainer.sh` before building images. It detects
 > `podman info --format '{{.Host.Security.Rootless}}'` and host OS, then updates
 > `.devcontainer/devcontainer.json` to include:
-> - `docker-compose.rootless.yml` on Linux rootless Podman
+> - `docker-compose.rootless.yml` on Linux rootless Podman (including Podman run inside a WSL2 distro)
 > - `docker-compose.macos.yml` on macOS rootless Podman
 > - base `docker-compose.yml` otherwise
 
