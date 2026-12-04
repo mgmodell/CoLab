@@ -5,7 +5,7 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"@babel/runtime@npm:^7.13.8, @babel/runtime@npm:^7.27.1, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.29.7, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.6.3, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
+"@babel/runtime@npm:^7.13.8, @babel/runtime@npm:^7.27.1, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.29.7, @babel/runtime@npm:^7.6.3, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
   version: 7.29.10
   resolution: "@babel/runtime@npm:7.29.10"
   checksum: 10c0/32f975da8e9c2cae6b33e1a477f8fe8bbff6722c982b5ce35f99affaf3a7a1b612c8272b43afa0e51d3000928d6f3ba38f9296301115db5640264907c027b0cd
@@ -217,6 +217,102 @@ __metadata:
   version: 2.11.8
   resolution: "@popperjs/core@npm:2.11.8"
   checksum: 10c0/4681e682abc006d25eb380d0cf3efc7557043f53b6aea7a5057d0d1e7df849a00e281cd8ea79c902a35a414d7919621fc2ba293ecec05f413598e0b23d5a1e63
+  languageName: node
+  linkType: hard
+
+"@primereact/core@npm:11.2.4":
+  version: 11.2.4
+  resolution: "@primereact/core@npm:11.2.4"
+  dependencies:
+    "@primereact/hooks": "npm:11.2.4"
+    "@primereact/types": "npm:11.2.4"
+    "@primeui/license-manager": "npm:^1.0.0"
+    "@primeuix/locale": "npm:^0.1.0"
+    "@primeuix/motion": "npm:^1.0.0"
+    "@primeuix/styled": "npm:^1.2.0"
+    "@primeuix/utils": "npm:^0.8.3"
+  peerDependencies:
+    react: ">=19.0.0"
+  checksum: 10c0/9c9e2d59ad2c1cfac5c0e4030d647151c92e1cd6f435ced8ec41825da5c437c3fee73ac864311ae8afcaa834b38e309b7d034d3495951d0d15013da9c51cb1a7
+  languageName: node
+  linkType: hard
+
+"@primereact/headless@npm:11.2.4":
+  version: 11.2.4
+  resolution: "@primereact/headless@npm:11.2.4"
+  dependencies:
+    "@primereact/core": "npm:11.2.4"
+    "@primereact/hooks": "npm:11.2.4"
+    "@primereact/types": "npm:11.2.4"
+    "@primeui/license-manager": "npm:^1.0.0"
+    "@primeuix/styled": "npm:^1.2.0"
+    "@primeuix/utils": "npm:^0.8.3"
+  peerDependencies:
+    react: ">=19.0.0"
+    react-dom: ">=19.0.0"
+  checksum: 10c0/755bdb5aa0bfed5384bb7683eeba0c19a91d5aac1c906196ae573e578ad54c2634d667c4eee35951574d64353a6da6e43692ee9e1155826a4a5aa6961c048dfa
+  languageName: node
+  linkType: hard
+
+"@primereact/hooks@npm:11.2.4":
+  version: 11.2.4
+  resolution: "@primereact/hooks@npm:11.2.4"
+  dependencies:
+    "@primeuix/utils": "npm:^0.8.3"
+  peerDependencies:
+    react: ">=19.0.0"
+  checksum: 10c0/fbdfb39985e0e1b4f122d7ca978c1e521c9f2f32dca495aa5e127256a91685ef708c0d0ddc993ddfc8bb6aded7d0406c8fc8ef91a1ddb3d61f595c6c4eb66155
+  languageName: node
+  linkType: hard
+
+"@primereact/types@npm:11.2.4":
+  version: 11.2.4
+  resolution: "@primereact/types@npm:11.2.4"
+  peerDependencies:
+    "@primeuix/motion": ^1.0.0
+    "@primeuix/styled": ^1.2.0
+  checksum: 10c0/0880f2f92367cbb83f3c0eecf1d87c6ea7db8e0154bbba60294e5409046b1c5e896219aff1c83519ca8a8739dbb08981db481dfd7da19daffab287f93ddda20a
+  languageName: node
+  linkType: hard
+
+"@primeui/license-manager@npm:^1.0.0":
+  version: 1.1.0
+  resolution: "@primeui/license-manager@npm:1.1.0"
+  checksum: 10c0/34b9b582cb34f2c8a50ccf45e811de68ad6594423aa636e7f0d302fb264433d1b2c296be94e09372d4b7d9a5434f14c062d8af2d3187db845546bf65d118ce08
+  languageName: node
+  linkType: hard
+
+"@primeuix/locale@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@primeuix/locale@npm:0.1.0"
+  dependencies:
+    "@primeuix/utils": "npm:^0.8.0"
+  checksum: 10c0/ffefb9c32b3e683e6b3b08f9af9ae559c1811943e1839ce987bd9de4ec1715e2919fc96fbee43faf83ca8ee750241e2a0921bb4e105876dedc51c903e61061c5
+  languageName: node
+  linkType: hard
+
+"@primeuix/motion@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@primeuix/motion@npm:1.0.0"
+  dependencies:
+    "@primeuix/utils": "npm:^0.8.0"
+  checksum: 10c0/83adcdb15ab469f0c376ff9ee26777c80d5bf6a045c05f998be9fbafa145f86c8a23df4da3df57444a2f437770436d2bd197a590c94fa4fab8fedb3bfe873fa1
+  languageName: node
+  linkType: hard
+
+"@primeuix/styled@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "@primeuix/styled@npm:1.2.0"
+  dependencies:
+    "@primeuix/utils": "npm:^0.8.3"
+  checksum: 10c0/80fcf3edeb92e32a57528886757015770d18ebd481415059c29e7ce5d7bbd9ced31aded1e6ec69d1829b79a158eb747b7897f97cc9e3ad2a7ec0fb45ed3b496e
+  languageName: node
+  linkType: hard
+
+"@primeuix/utils@npm:^0.8.0, @primeuix/utils@npm:^0.8.3":
+  version: 0.8.3
+  resolution: "@primeuix/utils@npm:0.8.3"
+  checksum: 10c0/f9b7b5cfba05830ab947eceda89d335bb79a73713da460056d191a984810ecf03e5c8a38e94de76cf0ff1a771b991fce0753b2562df0b6b63e75c287f4556d2f
   languageName: node
   linkType: hard
 
@@ -1022,15 +1118,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-transition-group@npm:^4.4.1":
-  version: 4.4.12
-  resolution: "@types/react-transition-group@npm:4.4.12"
-  peerDependencies:
-    "@types/react": "*"
-  checksum: 10c0/0441b8b47c69312c89ec0760ba477ba1a0808a10ceef8dc1c64b1013ed78517332c30f18681b0ec0b53542731f1ed015169fed1d127cc91222638ed955478ec7
-  languageName: node
-  linkType: hard
-
 "@types/react@npm:*, @types/react@npm:>=16.9.11":
   version: 19.3.0
   resolution: "@types/react@npm:19.3.0"
@@ -1674,7 +1761,7 @@ __metadata:
     mini-css-extract-plugin: "npm:^2.10.2"
     mockdate: "npm:^3.0.5"
     primeicons: "npm:^8.1.0"
-    primereact: "npm:10.9.9"
+    primereact: "npm:11.2.4"
     promise-polyfill: "npm:^8.3.0"
     prop-types: "npm:^15.8.1"
     quill: "npm:^2.0.3"
@@ -2166,7 +2253,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dom-helpers@npm:^5.0.1, dom-helpers@npm:^5.2.0":
+"dom-helpers@npm:^5.2.0":
   version: 5.2.1
   resolution: "dom-helpers@npm:5.2.1"
   dependencies:
@@ -2959,20 +3046,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"primereact@npm:10.9.9":
-  version: 10.9.9
-  resolution: "primereact@npm:10.9.9"
+"primereact@npm:11.2.4":
+  version: 11.2.4
+  resolution: "primereact@npm:11.2.4"
   dependencies:
-    "@types/react-transition-group": "npm:^4.4.1"
-    react-transition-group: "npm:^4.4.1"
+    "@primereact/core": "npm:11.2.4"
+    "@primereact/headless": "npm:11.2.4"
+    "@primereact/types": "npm:11.2.4"
+    "@primeuix/styled": "npm:^1.2.0"
+    "@primeuix/utils": "npm:^0.8.3"
   peerDependencies:
-    "@types/react": ^17.0.0 || ^18.0.0 || ^19.0.0
-    react: ^17.0.0 || ^18.0.0 || ^19.0.0
-    react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/d4225edfca8e402825eccbb5c5a6086fd2d2cb707a8a5fcf8d08ce4d9d974cc7a282e8cb466fd4175fd1fba35ce2fe68cb65b67071dacecfc9d385ab082490d6
+    react: ">=19.0.0"
+    react-dom: ">=19.0.0"
+  checksum: 10c0/b67dd91a9fcd1ec93a9eedccc7c60288d9add275d4af88090185e6c9323785f6c59fc5f6fbb2f0abd7c5c17c588c9a902410fb96ddf35f7a79172eded306b627
   languageName: node
   linkType: hard
 
@@ -2983,7 +3069,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:15.8.1, prop-types@npm:^15.6.2, prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
+"prop-types@npm:15.8.1, prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
   version: 15.8.1
   resolution: "prop-types@npm:15.8.1"
   dependencies:
@@ -3254,21 +3340,6 @@ __metadata:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
     react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
   checksum: 10c0/e1a8a5eeff4cb6f3487c1b5cffca86bf880158e8db6a51fbf737af4674c3b50c9ce7237c9fd9bf3f0661bf321848ff32f998dc0ee4a12524a59226529f4b12e6
-  languageName: node
-  linkType: hard
-
-"react-transition-group@npm:^4.4.1":
-  version: 4.4.5
-  resolution: "react-transition-group@npm:4.4.5"
-  dependencies:
-    "@babel/runtime": "npm:^7.5.5"
-    dom-helpers: "npm:^5.0.1"
-    loose-envify: "npm:^1.4.0"
-    prop-types: "npm:^15.6.2"
-  peerDependencies:
-    react: ">=16.6.0"
-    react-dom: ">=16.6.0"
-  checksum: 10c0/2ba754ba748faefa15f87c96dfa700d5525054a0141de8c75763aae6734af0740e77e11261a1e8f4ffc08fd9ab78510122e05c21c2d79066c38bb6861a886c82
   languageName: node
   linkType: hard
 
