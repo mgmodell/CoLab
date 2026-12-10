@@ -1684,7 +1684,7 @@ __metadata:
     react-dom: "npm:^19.3.1"
     react-grid-system: "npm:^8.2.1"
     react-i18next: "npm:^18.0.3"
-    react-on-rails: "npm:17.2.1"
+    react-on-rails: "npm:17.3.0"
     react-redux: "npm:^9.3.1"
     react-refresh: "npm:^0.19.0"
     react-router: "npm:^8.5.3"
@@ -3156,13 +3156,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-on-rails@npm:17.2.1":
-  version: 17.2.1
-  resolution: "react-on-rails@npm:17.2.1"
+"react-on-rails@npm:17.3.0":
+  version: 17.3.0
+  resolution: "react-on-rails@npm:17.3.0"
   peerDependencies:
     react: ">= 16"
     react-dom: ">= 16"
-  checksum: 10c0/13039ddb3d78b2832dc24a6b88b1c0b8ccd665957f59c89d8469bbe7bc07a5a24b0edf828daa944b0f34b1a88b43f8e9f095a405a077b51b42e09bb1af292c9f
+  checksum: 10c0/5f59995df859fe00cc94416c8c3ee58d5dcec74fb283f7d8645385452eef94d76b82009e263ed565b46ebca3dea8b9959fbab7fe634208bd18a73dc4ffd65d4e
   languageName: node
   linkType: hard
 
