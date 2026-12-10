@@ -155,8 +155,8 @@ GEM
     chunky_png (1.4.0)
     city-state (1.1.0)
       rubyzip (>= 2.3)
-    code_analyzer (0.5.5)
-      sexp_processor
+    code_analyzer (0.7.2)
+      prism (>= 1.9.0)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
     crack (1.0.1)
@@ -222,7 +222,7 @@ GEM
       devise-multi_email
       rails (>= 4.2.0, <= 8.2)
     diff-lcs (1.6.2)
-    drb (2.2.3)
+    drb (2.3.0)
     dry-configurable (1.4.0)
       dry-core (~> 1.0)
       zeitwerk (~> 2.6)
@@ -468,9 +468,9 @@ GEM
     rails_12factor (0.0.3)
       rails_serve_static_assets
       rails_stdout_logging
-    rails_best_practices (1.23.5)
+    rails_best_practices (1.25.0)
       activesupport
-      code_analyzer (~> 0.5.5)
+      code_analyzer (~> 0.7.0)
       erubis
       i18n
       json
@@ -596,7 +596,6 @@ GEM
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
     semantic_range (3.1.1)
-    sexp_processor (4.17.6)
     shakapacker (10.3.2)
       activesupport (>= 5.2)
       package_json
@@ -781,7 +780,7 @@ CHECKSUMS
   chronic (0.10.2) sha256=766f2fcce6ac3cc152249ed0f2b827770d3e517e2e87c5fba7ed74f4889d2dc3
   chunky_png (1.4.0) sha256=89d5b31b55c0cf4da3cf89a2b4ebc3178d8abe8cbaf116a1dba95668502fdcfe
   city-state (1.1.0) sha256=1d5d263655c807df5caefe7491801f794b6d5ce15b52ab70bc9b8348adf9f4ac
-  code_analyzer (0.5.5) sha256=c81533e9986259657acb9b3321d831efb1720ef59eed37e7e5dec56ac368e03e
+  code_analyzer (0.7.2) sha256=20b0b311b19b8e6d33c495e540266439a0e2ad89fcaeb16602c7e66ec5667345
   concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   crack (1.0.1) sha256=ff4a10390cd31d66440b7524eb1841874db86201d5b70032028553130b6d4c7e
@@ -807,7 +806,7 @@ CHECKSUMS
   devise-multi_email (4.0.1) sha256=be902a2ff4119b5da531eaa3882dca650c4559880f52d90a43dbd443ff48ec95
   devise_token_auth_multi_email (0.9.9) sha256=e73bec12b007e5e2e7bbbb25713b6d80aa3909eef56f7e321a7b8646003d13f3
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
-  drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
+  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
   dry-configurable (1.4.0) sha256=e35d1b5f3c081753ef361f564919db79000f32cfa6f20ee3a3ba5921b41b73ce
   dry-core (1.2.0) sha256=0cc5a7da88df397f153947eeeae42e876e999c1e30900f3c536fb173854e96a1
   dry-inflector (1.3.1) sha256=7fb0c2bb04f67638f25c52e7ba39ab435d922a3a5c3cd196120f63accb682dcc
@@ -915,7 +914,7 @@ CHECKSUMS
   rails-erd (2.2.0) sha256=75151701bc65f7cbad77ed31fdf8b98601a1d5ae09d050b5f2095cf4394a71f5
   rails-html-sanitizer (1.7.2) sha256=a21ef45b7a6639fc8e2282473c547514cb86ae271616162a946bf89148fa2424
   rails_12factor (0.0.3) sha256=ee9b88d39966262109fa017dbaac550b80ce224a7266376d42470d391a900ff5
-  rails_best_practices (1.23.5) sha256=b05b5777bfd9b353592f7b5fbf86184659f644a0ec69d3d17736d8d419f6496a
+  rails_best_practices (1.25.0) sha256=52fa09dbb90a471ce7bf9a370f17162549b93969d1b08a0d473c8669bc17cbaf
   rails_serve_static_assets (0.0.5) sha256=203bf07eaf188512ef5c7e2243285564b29dcf77a0909b9693983495ae1380e9
   rails_stdout_logging (0.0.5) sha256=e57158879cc30a759599b574608b104834f26ffa30e0e77293b5e43c374814f4
   railties (8.1.4.1) sha256=ff2ef4b5a62cbc89811f88be11c776e2ed71b14dd012eae6a494d37994aa9782
@@ -956,7 +955,6 @@ CHECKSUMS
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
   selenium-webdriver (4.54.0) sha256=05d70985b35d340db8d9d976ef5ed6e4559f2fad849f44359cc83d9c46698f7d
   semantic_range (3.1.1) sha256=508333196ef0c7ba33e79579d4df7eb0a41080595e6a655c2515b03d634ec4a9
-  sexp_processor (4.17.6) sha256=3c5d0e9db06377abde06db51dbacb14ce239ed0bd038ae515bc42c81602c6c1f
   shakapacker (10.3.2) sha256=cfc8fa328d39b5321912376faa13710bd1ac10bc3eab3c95e6d71eb28f9ba0e0
   simple_po_parser (1.1.6) sha256=122687d44d3de516a0e69e2f383a4180f5015e8c5ed5a7f2258f2b376f64cbf3
   simpleidn (0.3.0) sha256=12ca730bed2f3db04d11e9bfd1bca3e11fb37f55b21eb2e9793fb5814bf54d03
