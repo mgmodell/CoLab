@@ -643,16 +643,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rspack/plugin-react-refresh@npm:^2.0.3":
-  version: 2.0.3
-  resolution: "@rspack/plugin-react-refresh@npm:2.0.3"
+"@rspack/plugin-react-refresh@npm:^2.0.4":
+  version: 2.0.4
+  resolution: "@rspack/plugin-react-refresh@npm:2.0.4"
   peerDependencies:
     "@rspack/core": ^2.0.0
     react-refresh: ">=0.10.0 <1.0.0"
   peerDependenciesMeta:
     "@rspack/core":
       optional: true
-  checksum: 10c0/bca64e072d4b73c89e6bfe92c8e5def606827f614d95eb55a8afe8edc8c2448d7e5903b0b520ed378bdcac9bfd79545583cc714f9a56338b8202e2cc96d7d37e
+  checksum: 10c0/fb35fff55572e72363446358e7c81fe478b9a57c563db0ef215cc097f91fd82bb554cae7a923549f9bef575f7201fa530c13f8aad3b96292c1a83a04a5d8e968
   languageName: node
   linkType: hard
 
@@ -1637,7 +1637,7 @@ __metadata:
     "@rspack/cli": "npm:^2.3.6"
     "@rspack/core": "npm:^2.3.6"
     "@rspack/dev-server": "npm:^2.2.3"
-    "@rspack/plugin-react-refresh": "npm:^2.0.3"
+    "@rspack/plugin-react-refresh": "npm:^2.0.4"
     "@swc/core": "npm:^1.16.22"
     "@types/d3-array": "npm:^3.2.2"
     "@types/d3-time-format": "npm:^4.0.3"
