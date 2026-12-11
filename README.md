@@ -112,6 +112,10 @@ override (selected automatically by `configureDevcontainer.sh`). It sets
 source tree. After changing the compose selection, run **Dev Containers:
 Rebuild and Reopen in Container**.
 
+For rootless WSL2 without a working systemd user session, `buildContainers.sh`
+uses cgroupfs for its builds only. VS Code's Compose commands do not inherit
+that setting and may still need the host configuration below.
+
 For the Fedora 43 WSL setup confirmed working with this project (Podman 5.8 and
 netavark 1.17), the host user's `~/.config/containers/containers.conf` also
 uses:
