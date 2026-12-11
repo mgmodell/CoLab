@@ -39,14 +39,6 @@ test_result ( ) {
 # --format docker is always included for Dev Containers / Docker-API compatibility.
 BUILD_OPTS="--format docker"
 
-# Rootless Podman without a systemd user session (e.g. WSL) fails on RUN steps with
-# "sd-bus call: Access denied ... interactive authentication". Use cgroupfs there.
-PODMAN="podman"
-if [ "$(id -u)" -ne 0 ] && ! systemctl --user is-system-running >/dev/null 2>&1; then
-  PODMAN="podman --cgroup-manager=cgroupfs"
-  echo "Using cgroupfs for this build only. VS Code's Podman Compose commands may need"
-  echo "host-side configuration too; see 'Rootless Podman in WSL' in README.md."
-fi
 DEV_ONLY=false
 TEST_ONLY=false
 while getopts "nbhdt" opt; do
@@ -83,25 +75,25 @@ if [ "${configure_exit_code}" -ne 0 ]; then
 fi
 
 echo -e '\t*****\n\tbuilding db'
-$PODMAN build $BUILD_OPTS -f ./containers/agnostic/db/Dockerfile -t colab_db .
+podman build $BUILD_OPTS -f ./containers/agnostic/db/Dockerfile -t colab_db .
 test_result $? 'colab_db'
 
 if [ "$DEV_ONLY" != true ]; then
     echo -e '\n\t*****\n\tbuilding app tester'
-    $PODMAN build $BUILD_OPTS -f ./containers/agnostic/tester_server/Dockerfile -t colab_tester .
+    podman build $BUILD_OPTS -f ./containers/agnostic/tester_server/Dockerfile -t colab_tester .
     test_result $? 'colab_tester'
 fi
 
 if [ "$TEST_ONLY" != true ]; then
     echo -e '\n\t*****\n\tbuilding app dev'
-    $PODMAN build $BUILD_OPTS -f ./containers/agnostic/dev_server/Dockerfile -t colab_dev_server .
+    podman build $BUILD_OPTS -f ./containers/agnostic/dev_server/Dockerfile -t colab_dev_server .
     test_result $? 'colab_dev_server'
 
     echo -e '\n\t*****\n\tbuilding browser'
-    $PODMAN build $BUILD_OPTS -f ./containers/agnostic/browser/Dockerfile -t colab_browser .
+    podman build $BUILD_OPTS -f ./containers/agnostic/browser/Dockerfile -t colab_browser .
     test_result $? 'colab_browser'
 
     echo -e '\n\t*****\n\tbuilding moodle'
-    $PODMAN build $BUILD_OPTS -f ./containers/agnostic/moodle/Dockerfile -t colab_moodle .
+    podman build $BUILD_OPTS -f ./containers/agnostic/moodle/Dockerfile -t colab_moodle .
     test_result $? 'colab_moodle'
 fi
