@@ -339,7 +339,7 @@ trusted code in that checkout.
 
 ### Database management
 
-`mng_db.sh` manages database snapshots. Run it from your host machine (not inside the devcontainer). No host MySQL client is required — it uses `podman compose exec` internally, so the DB container must be running:
+`mng_db.sh` manages database snapshots. Run it from your host machine (not inside the devcontainer). No host MySQL client is required — it uses `podman exec` on the running DB container, regardless of the Compose provider:
 
 ```bash
 ./mng_db.sh -j   # Load the dev DB snapshot (db/dev_db.sql)
@@ -347,7 +347,7 @@ trusted code in that checkout.
 ./mng_db.sh -h   # Show all options
 ```
 
-The script resolves all file and compose paths from its own location, so it works correctly regardless of which directory you invoke it from.
+The script resolves snapshot paths from its own location, so it works correctly regardless of which directory you invoke it from. It detects the `devenv` and `colab_dev` Compose projects; set `COMPOSE_PROJECT_NAME` if your devcontainer uses a different project name.
 
 ---
 

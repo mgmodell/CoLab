@@ -31,15 +31,13 @@ fi
 # regardless of which directory it is invoked from.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Helper: run a command inside the dev db container without a TTY (safe for piping).
-DB_EXEC="podman compose -f ${SCRIPT_DIR}/containers/dev_env/docker-compose.yml exec -T db"
-
 SHOW_HELP=false
 LOAD=false
 MOODLE=false
+ACTION=""
 COUNT_OPTS=0
 
-while getopts "jkl:htmnd" opt; do
+while getopts "jkl:htmndb" opt; do
   COUNT_OPTS=$(($COUNT_OPTS + 1))
   case $opt in
     l)
@@ -51,20 +49,12 @@ while getopts "jkl:htmnd" opt; do
       LOAD_FILE="${SCRIPT_DIR}/db/dev_db.sql"
       ;;
     k)
-      $DB_EXEC mariadb colab_test_ -u test -ptest < "${SCRIPT_DIR}/db/test_db.sql"
-      exit
+      ACTION="$opt"
+      break
       ;;
-    d)
-      $DB_EXEC mariadb-dump colab_dev -u test -ptest > "${SCRIPT_DIR}/db/dev_db.sql"
-      exit
-      ;;
-    t)
-      $DB_EXEC mariadb-dump colab_test_ -u test -ptest > "${SCRIPT_DIR}/db/test_db.sql"
-      exit
-      ;;
-    m)
-      $DB_EXEC mariadb-dump moodle -u moodle -pmoodle > "${SCRIPT_DIR}/db/moodle_db.sql"
-      exit
+    d|t|m)
+      ACTION="$opt"
+      break
       ;;
     n)
       LOAD=true
@@ -92,7 +82,38 @@ if [ "$SHOW_HELP" = true ]; then
   exit
 fi
 
-DB_COUNT=$($DB_EXEC mariadb-show -u test -ptest 2>/dev/null | grep -c colab_dev)
+# VS Code can use a different project name from Compose's default (devenv).
+if [ -n "${COMPOSE_PROJECT_NAME:-}" ]; then
+  PROJECTS=("$COMPOSE_PROJECT_NAME")
+else
+  PROJECTS=(devenv colab_dev)
+fi
+container_id=""
+for project in "${PROJECTS[@]}"; do
+  if container_id=$(podman ps -q --filter "label=com.docker.compose.project=$project" \
+    --filter "label=com.docker.compose.service=db") && [ -n "$container_id" ]; then
+    break
+  fi
+  container_id=""
+done
+if [ -z "$container_id" ]; then
+  echo "No running development DB container found. Start the dev environment first." >&2
+  exit 1
+fi
+if [[ "$container_id" == *$'\n'* ]]; then
+  echo "Multiple running DB containers found for project $project." >&2
+  exit 1
+fi
+DB_EXEC=(podman exec -i "$container_id")
+
+case "$ACTION" in
+  k) "${DB_EXEC[@]}" mariadb colab_test_ -u test -ptest < "${SCRIPT_DIR}/db/test_db.sql"; exit $? ;;
+  d) "${DB_EXEC[@]}" mariadb-dump colab_dev -u test -ptest > "${SCRIPT_DIR}/db/dev_db.sql"; exit $? ;;
+  t) "${DB_EXEC[@]}" mariadb-dump colab_test_ -u test -ptest > "${SCRIPT_DIR}/db/test_db.sql"; exit $? ;;
+  m) "${DB_EXEC[@]}" mariadb-dump moodle -u moodle -pmoodle > "${SCRIPT_DIR}/db/moodle_db.sql"; exit $? ;;
+esac
+
+DB_COUNT=$("${DB_EXEC[@]}" mariadb-show -u test -ptest 2>/dev/null | grep -c colab_dev)
 if [ "$DB_COUNT" -eq 0 ]; then
   echo "Initialise the DBs from the dev environment"
   exit
@@ -103,9 +124,9 @@ if [ "$LOAD" = true ]; then
   if test -f "$LOAD_FILE"; then
     echo "Loading: $LOAD_FILE"
     if [ "$MOODLE" = false ]; then
-        $DB_EXEC mariadb colab_dev -u test -ptest < $LOAD_FILE
+        "${DB_EXEC[@]}" mariadb colab_dev -u test -ptest < "$LOAD_FILE" || exit $?
     else
-        $DB_EXEC mariadb moodle -u moodle -pmoodle < $LOAD_FILE
+        "${DB_EXEC[@]}" mariadb moodle -u moodle -pmoodle < "$LOAD_FILE" || exit $?
     fi
     echo "Loaded"
   else
