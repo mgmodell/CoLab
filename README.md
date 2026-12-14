@@ -347,7 +347,7 @@ trusted code in that checkout.
 ./mng_db.sh -h   # Show all options
 ```
 
-The script resolves snapshot paths from its own location, so it works correctly regardless of which directory you invoke it from. It detects the `devenv` and `colab_dev` Compose projects; set `COMPOSE_PROJECT_NAME` if your devcontainer uses a different project name.
+The script resolves snapshot paths from its own location, so it works correctly regardless of which directory you invoke it from. It detects the running database by its Compose service label, regardless of the generated project name. If multiple development DB containers are running, set `COMPOSE_PROJECT_NAME` to select the intended project.
 
 ---
 

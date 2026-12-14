@@ -82,29 +82,35 @@ if [ "$SHOW_HELP" = true ]; then
   exit
 fi
 
-# VS Code can use a different project name from Compose's default (devenv).
-if [ -n "${COMPOSE_PROJECT_NAME:-}" ]; then
-  PROJECTS=("$COMPOSE_PROJECT_NAME")
-else
-  PROJECTS=(devenv colab_dev)
-fi
-container_id=""
-for project in "${PROJECTS[@]}"; do
-  if container_id=$(podman ps -q --filter "label=com.docker.compose.project=$project" \
-    --filter "label=com.docker.compose.service=db") && [ -n "$container_id" ]; then
-    break
+DB_CONTAINER_IDS=()
+for label_prefix in com.docker.compose io.podman.compose; do
+  FILTERS=(--filter "label=${label_prefix}.service=db")
+  if [ -n "${COMPOSE_PROJECT_NAME:-}" ]; then
+    FILTERS+=(--filter "label=${label_prefix}.project=${COMPOSE_PROJECT_NAME}")
   fi
-  container_id=""
+  CONTAINER_IDS="$(podman ps -q "${FILTERS[@]}" 2>/dev/null)" || continue
+  while IFS= read -r container_id; do
+    [ -n "$container_id" ] || continue
+    already_found=false
+    for existing_id in "${DB_CONTAINER_IDS[@]}"; do
+      if [ "$existing_id" = "$container_id" ]; then
+        already_found=true
+        break
+      fi
+    done
+    [ "$already_found" = true ] || DB_CONTAINER_IDS+=("$container_id")
+  done <<< "$CONTAINER_IDS"
 done
-if [ -z "$container_id" ]; then
+
+if [ "${#DB_CONTAINER_IDS[@]}" -eq 0 ]; then
   echo "No running development DB container found. Start the dev environment first." >&2
   exit 1
 fi
-if [[ "$container_id" == *$'\n'* ]]; then
-  echo "Multiple running DB containers found for project $project." >&2
+if [ "${#DB_CONTAINER_IDS[@]}" -gt 1 ]; then
+  echo "Multiple running DB containers found: ${DB_CONTAINER_IDS[*]}." >&2
   exit 1
 fi
-DB_EXEC=(podman exec -i "$container_id")
+DB_EXEC=(podman exec -i "${DB_CONTAINER_IDS[0]}")
 
 case "$ACTION" in
   k) "${DB_EXEC[@]}" mariadb colab_test_ -u test -ptest < "${SCRIPT_DIR}/db/test_db.sql"; exit $? ;;
