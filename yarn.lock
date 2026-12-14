@@ -1665,7 +1665,7 @@ __metadata:
     driver.js: "npm:^1.14.0"
     email-validator: "npm:^2.0.4"
     html-react-parser: "npm:^6.1.12"
-    i18next: "npm:^27.2.11"
+    i18next: "npm:^27.2.12"
     i18next-browser-languagedetector: "npm:^8.3.1"
     i18next-fetch-backend: "npm:^8.0.0"
     i18next-intervalplural-postprocessor: "npm:^3.0.0"
@@ -1690,7 +1690,7 @@ __metadata:
     react-router: "npm:^8.5.4"
     react-spring: "npm:10.0.4"
     react_ujs: "npm:^3.3.1"
-    rspack-manifest-plugin: "npm:^5.2.2"
+    rspack-manifest-plugin: "npm:^5.2.3"
     selfsigned: "npm:^5.5.0"
     shakapacker: "npm:10.3.2"
     stopword: "npm:^3.1.5"
@@ -2554,15 +2554,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.11":
-  version: 27.2.11
-  resolution: "i18next@npm:27.2.11"
+"i18next@npm:^27.2.12":
+  version: 27.2.12
+  resolution: "i18next@npm:27.2.12"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/3ca7f5cd76e6ff7688c7b488b8a9c433c8f836a923c523c81231c9d8a6f5141a3ddc94683928bbfa003b4ba03e289e1224db68fe5c2c3cfe2b63fa3212ef7668
+  checksum: 10c0/9464185678b0f7c31bd99f290d62fb273698f57e92518a58d76727455c97aa6e6f1f3df49a7dc1e13fcaa336348452be8dfdcec5d63163a21bd969849b6311bd
   languageName: node
   linkType: hard
 
@@ -3398,9 +3398,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rspack-manifest-plugin@npm:^5.2.2":
-  version: 5.2.2
-  resolution: "rspack-manifest-plugin@npm:5.2.2"
+"rspack-manifest-plugin@npm:^5.2.3":
+  version: 5.2.3
+  resolution: "rspack-manifest-plugin@npm:5.2.3"
   dependencies:
     "@rspack/lite-tapable": "npm:^1.0.1"
   peerDependencies:
@@ -3408,7 +3408,7 @@ __metadata:
   peerDependenciesMeta:
     "@rspack/core":
       optional: true
-  checksum: 10c0/d585f56334f1f5783eadbc0ea3388cd31cc51026f1fe8918087ccfda47c0b0c57140df6ad7f213a61b7ee59bd79df7bc95b91fbb95342b381045899d462abd93
+  checksum: 10c0/715db72e9fab7fa4534d8b0afaf6e3e0a9467f8e7b018351868d7d37e06dd339af5a3b8434db2ccbd2dbbc34b2ac285424654ee2ad7f3dc8dcc3307dedb915cd
   languageName: node
   linkType: hard
 
