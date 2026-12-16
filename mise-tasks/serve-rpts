@@ -11,6 +11,17 @@ fi
 
 PORT="${usage_port}"
 
+cleanup() {
+    # Force-kill python3 immediately so keep-alive browser sockets don't hold it open
+    echo "Force kill"
+    kill -9 "$SERVER_PID" 2>/dev/null || true
+    wait "$SERVER_PID" 2>/dev/null || true
+    exit 0
+}
+trap cleanup INT TERM
+
 echo "Serving '${PWD}' on 127.0.0.1:${PORT} (Press Ctrl+C to stop)"
-python3 -m http.server "$PORT" --bind 127.0.0.1
+python3 -m http.server "$PORT" --bind 127.0.0.1 &
+SERVER_PID=$!
+wait "$SERVER_PID"
 
