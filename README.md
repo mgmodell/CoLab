@@ -112,6 +112,10 @@ override (selected automatically by `configureDevcontainer.sh`). It sets
 source tree. After changing the compose selection, run **Dev Containers:
 Rebuild and Reopen in Container**.
 
+For rootless WSL2 without a working systemd user session, `buildContainers.sh`
+uses cgroupfs for its builds only. VS Code's Compose commands do not inherit
+that setting and may still need the host configuration below.
+
 For the Fedora 43 WSL setup confirmed working with this project (Podman 5.8 and
 netavark 1.17), the host user's `~/.config/containers/containers.conf` also
 uses:
@@ -335,7 +339,7 @@ trusted code in that checkout.
 
 ### Database management
 
-`mng_db.sh` manages database snapshots. Run it from your host machine (not inside the devcontainer). No host MySQL client is required — it uses `podman compose exec` internally, so the DB container must be running:
+`mng_db.sh` manages database snapshots. Run it from your host machine (not inside the devcontainer). No host MySQL client is required — it uses `podman exec` on the running DB container, regardless of the Compose provider:
 
 ```bash
 ./mng_db.sh -j   # Load the dev DB snapshot (db/dev_db.sql)
@@ -343,7 +347,7 @@ trusted code in that checkout.
 ./mng_db.sh -h   # Show all options
 ```
 
-The script resolves all file and compose paths from its own location, so it works correctly regardless of which directory you invoke it from.
+The script resolves snapshot paths from its own location, so it works correctly regardless of which directory you invoke it from. It detects the running database by its Compose service label, regardless of the generated project name. If multiple development DB containers are running, set `COMPOSE_PROJECT_NAME` to select the intended project.
 
 ---
 
