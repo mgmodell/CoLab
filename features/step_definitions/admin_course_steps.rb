@@ -17,7 +17,7 @@ end
 Then 'the timezone {string} {string}' do | is_or_isnt, timezone |
   field_lbl = 'Time Zone'
   lbl = find( :xpath, "//label[contains(.,'#{field_lbl}')]" )
-  elem = find( :xpath, "//*[@id='#{lbl[:for]}']" )
+  elem = find( :xpath, "//*[@id='#{lbl[:for]}']/span" )
 
   if 'is' == is_or_isnt
     elem.text.should eq timezone
@@ -48,7 +48,7 @@ Then 'the course {string} field is {string}' do | field_name, value |
   when 'number'
     @course.number.should eq value
   when 'description'
-    ActionController::Base.helpers.strip_tags(@course.description.to_s).strip.should eq value
+    ActionController::Base.helpers.strip_tags( @course.description.to_s ).strip.should eq value
   when 'timezone'
     @course.timezone.should eq value
   else
@@ -57,7 +57,7 @@ Then 'the course {string} field is {string}' do | field_name, value |
 end
 
 Then 'the course description is saved as rich text' do
-  @course.description.should match(/<p>.*<\/p>/m)
+  @course.description.should match( %r{<p>.*</p>}m )
 end
 
 Then 'the course start date is {string} and the end date is {string}' do | start_date, end_date |
@@ -321,7 +321,7 @@ Then 'the user drops the {string} users {string}' do | _type, addresses |
       step 'the user enables the "Email" table view option'
       wait_for_render
 
-      xpression = %Q{//tr/td/a[contains(.,'#{_address.email}')]/../../td/button[@aria-label='drop student']}
+      xpression = %{//tr/td/a[contains(.,'#{_address.email}')]/../../td/button[@aria-label='drop student']}
       elem = find( :xpath, xpression )
       elem.click
       find( :xpath,
@@ -332,7 +332,7 @@ Then 'the user drops the {string} users {string}' do | _type, addresses |
     # Find the email
     wait_for_render
 
-    drop_button_xpath = %Q{//tr/td/a[contains(.,'#{addresses}')]/../../td/button[@aria-label='drop student']}
+    drop_button_xpath = %{//tr/td/a[contains(.,'#{addresses}')]/../../td/button[@aria-label='drop student']}
 
     elem = find( :xpath, drop_button_xpath )
 
@@ -389,7 +389,7 @@ end
 
 Then 'the user sees {string}' do | msg |
   wait_for_render
-  page.should have_content msg
+  page.should have_text msg
 end
 
 Then 'the user submits credentials' do
@@ -473,7 +473,7 @@ Then( 'close all messages' ) do
 end
 
 Then( 'the user selects the {string} activity' ) do | activity_name |
-  find( :xpath, %Q{//tbody/tr/td[contains(.,'#{activity_name}')]} ).click
+  find( :xpath, %{//tbody/tr/td[contains(.,'#{activity_name}')]} ).click
   wait_for_render
 end
 
@@ -484,22 +484,22 @@ end
 
 Then( 'the user deletes the bingo game' ) do
   activity_name = @bingo.get_topic( false )
-  row = find( :xpath, %Q{//tbody/tr[td[contains(.,'#{activity_name}')]]} )
-  row.find( :xpath, %Q{.//button[@aria-label='Delete']} ).click
+  row = find( :xpath, %{//tbody/tr[td[contains(.,'#{activity_name}')]]} )
+  row.find( :xpath, %(.//button[@aria-label='Delete']) ).click
   wait_for_render
 end
 
 Then( 'the user deletes the experience' ) do
   activity_name = @experience.get_name( false )
-  row = find( :xpath, %Q{//tbody/tr[td[contains(.,'#{activity_name}')]]} )
-  row.find( :xpath, %Q{.//button[@aria-label='Delete']} ).click
+  row = find( :xpath, %{//tbody/tr[td[contains(.,'#{activity_name}')]]} )
+  row.find( :xpath, %(.//button[@aria-label='Delete']) ).click
   wait_for_render
 end
 
 Then( 'the user deletes the project' ) do
   activity_name = @project.get_name( false )
-  row = find( :xpath, %Q{//tbody/tr[td[contains(.,'#{activity_name}')]]} )
-  row.find( :xpath, %Q{.//button[@aria-label='Delete']} ).click
+  row = find( :xpath, %{//tbody/tr[td[contains(.,'#{activity_name}')]]} )
+  row.find( :xpath, %(.//button[@aria-label='Delete']) ).click
   wait_for_render
 end
 
@@ -509,7 +509,7 @@ Then( 'the project is marked as deleted' ) do
 end
 
 Then( 'the activity {string} shows status {string}' ) do | activity_name, expected_status |
-  page.should have_xpath( %Q{//tbody/tr[td[contains(.,'#{activity_name}')]]/td[contains(.,'#{expected_status}')]} )
+  page.should have_xpath( %{//tbody/tr[td[contains(.,'#{activity_name}')]]/td[contains(.,'#{expected_status}')]} )
 end
 
 Given( 'a student from the project group' ) do

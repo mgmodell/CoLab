@@ -86,7 +86,8 @@ end
 Then( 'the user opens the assignment task' ) do
   wait_for_render
   step 'the user switches to the "Task View" tab'
-  find( :xpath, %{//tr[td[contains(.,#{xpath_literal(@assignment.name)})] and td[contains(text(),#{xpath_literal('submitted')})]]} ).click
+  find( :xpath,
+        %{//tr[td[contains(.,#{xpath_literal( @assignment.name )})] and td[contains(text(),#{xpath_literal( 'submitted' )})]]} ).click
   wait_for_render
 end
 
@@ -360,7 +361,7 @@ Then( 'the user opens the {string} submission' ) do | submission_selection |
   case submission_selection.downcase
   when 'latest'
     submission = @assignment.submissions.last
-    stored_date = submission.submitted.strftime( "%m/%d/%Y, %H:%M" )
+    stored_date = submission.submitted.strftime( '%m/%d/%Y, %H:%M' )
     target_sub = find_all( :xpath, "//tbody/tr/td[contains(.,'#{stored_date}')]" ).last
     target_sub.click
   else
@@ -413,7 +414,7 @@ end
 Then( 'we see a {string} graph with {int} time marker' ) do | line_or_bar, marker_count |
   all( :xpath, "//*[local-name()='g' and contains(@class,'x-tick')]" ).size.should eq( marker_count )
 
-  drop_down = find( :xpath, "//div[@id='chartType']" )
+  drop_down = find( :xpath, "//div[@id='chartType']/span" )
   drop_down.text.should eq( line_or_bar ), "Expected '#{line_or_bar}' but got '#{drop_down.text}'"
 end
 

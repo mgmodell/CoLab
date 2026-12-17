@@ -72,3 +72,12 @@ Feature: Bingo Administration
     Then the bingo "start" date is "2/29/1980"
     Then the bingo "end" date is "7/10/2008"
 
+  @javascript
+  Scenario: Instructor sees reviewed candidate list performance
+    Given the user is the instructor for the course
+    Given the Bingo! has reviewed candidate list performance data
+    Then the user logs in and accesses the "Courses" admin page
+    Then the user opens the course
+    Then the user clicks on the existing bingo game
+    Then the user switches to the "Response data" tab
+    Then the reviewed candidate list performance is shown

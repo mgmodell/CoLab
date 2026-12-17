@@ -6,10 +6,7 @@ ruby '4.0.10'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 8.1.4.1'
 
-# Native (iOS/Android) push notifications
-gem 'action_push_native'
-
-gem 'puma', '~> 8.0.0'
+gem 'puma', '~> 8.2.0'
 # Use mysql as the database for Active Record
 gem 'mysql2'
 
@@ -63,7 +60,7 @@ gem 'prawn'
 gem 'prawn-qrcode'
 gem 'prawn-table'
 gem 'rails_12factor', group: :production
-gem 'react_on_rails', '17.2.1'
+gem 'react_on_rails', '17.3.0'
 gem 'ruby-vips', '~> 2.0'
 gem "solid_cable", "~> 4.0"
 gem 'stopwords-filter2', require: 'stopwords'

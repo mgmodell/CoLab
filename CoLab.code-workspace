@@ -11,6 +11,17 @@
 		"ruby.rubocop.configFilePath": ".rubocop.yml",
 		"prettier.singleQuote": true,
 		"prettier.singleAttributePerLine": false,
-		"prettier.jsxSingleQuote": true
+		"prettier.jsxSingleQuote": true,
+		"remoteVnc.connections": [
+			{
+				"name": "selenium",
+				"host": "selenium",
+				"port": 5900,
+				"autoReconnect": false,
+				"forceRawEncoding": false,
+				"parkServerCursor": false,
+				"scaleViewport": true
+			}
+		]
 	}
 }
