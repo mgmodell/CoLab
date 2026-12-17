@@ -21,13 +21,6 @@ fi
 
 OS_NAME="$(uname -s)"
 ROOTLESS="false"
-IS_WSL="false"
-
-if [ -n "${WSL_DISTRO_NAME:-}" ] || \
-  { [ -f /proc/sys/kernel/osrelease ] && grep -qiE 'microsoft|wsl' /proc/sys/kernel/osrelease; } || \
-  { [ -f /proc/version ] && grep -qiE 'microsoft|wsl' /proc/version; }; then
-  IS_WSL="true"
-fi
 
 if command -v podman >/dev/null 2>&1; then
   ROOTLESS="$(podman info --format '{{.Host.Security.Rootless}}' 2>/dev/null || echo false)"
@@ -38,14 +31,14 @@ ROOTLESS="$(echo "${ROOTLESS}" | tr '[:upper:]' '[:lower:]')"
 COMPOSE_JSON="\"${BASE_COMPOSE}\""
 SELECTION_NOTE="base compose file"
 
-if [ "${ROOTLESS}" = "true" ] && [ "${OS_NAME}" = "Linux" ] && [ "${IS_WSL}" != "true" ]; then
+# Podman run inside a WSL2 distro is ordinary Linux rootless Podman, so it also
+# needs the keep-id override (native Windows Podman Desktop uses the .ps1 script).
+if [ "${ROOTLESS}" = "true" ] && [ "${OS_NAME}" = "Linux" ]; then
   COMPOSE_JSON="[\"${BASE_COMPOSE}\", \"${LINUX_ROOTLESS_COMPOSE}\"]"
   SELECTION_NOTE="Linux rootless override"
 elif [ "${ROOTLESS}" = "true" ] && [ "${OS_NAME}" = "Darwin" ]; then
   COMPOSE_JSON="[\"${BASE_COMPOSE}\", \"${MACOS_ROOTLESS_COMPOSE}\"]"
   SELECTION_NOTE="macOS rootless override"
-elif [ "${ROOTLESS}" = "true" ] && [ "${IS_WSL}" = "true" ]; then
-  SELECTION_NOTE="base compose file (WSL detected; skipping Linux rootless override)"
 fi
 
 python3 - "${DEVCONTAINER_FILE}" "${COMPOSE_JSON}" <<'PY'

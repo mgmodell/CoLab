@@ -1,19 +1,19 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19-12.3.2-MariaDB, for debian-linux-gnu (aarch64)
+-- MariaDB dump 10.20-13.1.2-MariaDB, for debian-linux-gnu (x86_64)
 --
 -- Host: localhost    Database: colab_test_
 -- ------------------------------------------------------
--- Server version	12.3.2-MariaDB-ubu2404
+-- Server version	13.1.2-MariaDB-ubu2604
 
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT;
+SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS;
+SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION;
+SET NAMES utf8mb4;
+SET @OLD_TIME_ZONE=@@TIME_ZONE;
+SET TIME_ZONE='+00:00';
+SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO';
 /*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
 
 --
@@ -21,8 +21,8 @@
 --
 
 DROP TABLE IF EXISTS `active_storage_attachments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `active_storage_attachments` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -35,7 +35,7 @@ CREATE TABLE `active_storage_attachments` (
   KEY `index_active_storage_attachments_on_blob_id` (`blob_id`),
   CONSTRAINT `fk_rails_c3b3935057` FOREIGN KEY (`blob_id`) REFERENCES `active_storage_blobs` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `active_storage_attachments`
@@ -43,8 +43,8 @@ CREATE TABLE `active_storage_attachments` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `active_storage_attachments` WRITE;
-/*!40000 ALTER TABLE `active_storage_attachments` DISABLE KEYS */;
-/*!40000 ALTER TABLE `active_storage_attachments` ENABLE KEYS */;
+ALTER TABLE `active_storage_attachments` DISABLE KEYS;
+ALTER TABLE `active_storage_attachments` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -54,8 +54,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `active_storage_blobs`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `active_storage_blobs` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `key` varchar(255) NOT NULL,
@@ -69,7 +69,7 @@ CREATE TABLE `active_storage_blobs` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_active_storage_blobs_on_key` (`key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `active_storage_blobs`
@@ -77,8 +77,8 @@ CREATE TABLE `active_storage_blobs` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `active_storage_blobs` WRITE;
-/*!40000 ALTER TABLE `active_storage_blobs` DISABLE KEYS */;
-/*!40000 ALTER TABLE `active_storage_blobs` ENABLE KEYS */;
+ALTER TABLE `active_storage_blobs` DISABLE KEYS;
+ALTER TABLE `active_storage_blobs` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -88,8 +88,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `active_storage_variant_records`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `active_storage_variant_records` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `blob_id` bigint(20) NOT NULL,
@@ -98,7 +98,7 @@ CREATE TABLE `active_storage_variant_records` (
   UNIQUE KEY `index_active_storage_variant_records_uniqueness` (`blob_id`,`variation_digest`),
   CONSTRAINT `fk_rails_993965df05` FOREIGN KEY (`blob_id`) REFERENCES `active_storage_blobs` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `active_storage_variant_records`
@@ -106,8 +106,8 @@ CREATE TABLE `active_storage_variant_records` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `active_storage_variant_records` WRITE;
-/*!40000 ALTER TABLE `active_storage_variant_records` DISABLE KEYS */;
-/*!40000 ALTER TABLE `active_storage_variant_records` ENABLE KEYS */;
+ALTER TABLE `active_storage_variant_records` DISABLE KEYS;
+ALTER TABLE `active_storage_variant_records` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -117,8 +117,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `ahoy_messages`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `ahoy_messages` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `token` varchar(255) DEFAULT NULL,
@@ -134,7 +134,7 @@ CREATE TABLE `ahoy_messages` (
   KEY `index_ahoy_messages_on_token` (`token`),
   KEY `index_ahoy_messages_on_user_id_and_user_type` (`user_id`,`user_type`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `ahoy_messages`
@@ -142,8 +142,8 @@ CREATE TABLE `ahoy_messages` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ahoy_messages` WRITE;
-/*!40000 ALTER TABLE `ahoy_messages` DISABLE KEYS */;
-/*!40000 ALTER TABLE `ahoy_messages` ENABLE KEYS */;
+ALTER TABLE `ahoy_messages` DISABLE KEYS;
+ALTER TABLE `ahoy_messages` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -153,8 +153,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `ar_internal_metadata`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `ar_internal_metadata` (
   `key` varchar(255) NOT NULL,
   `value` varchar(255) DEFAULT NULL,
@@ -162,7 +162,7 @@ CREATE TABLE `ar_internal_metadata` (
   `updated_at` datetime(6) NOT NULL,
   PRIMARY KEY (`key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `ar_internal_metadata`
@@ -170,11 +170,11 @@ CREATE TABLE `ar_internal_metadata` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `ar_internal_metadata` WRITE;
-/*!40000 ALTER TABLE `ar_internal_metadata` DISABLE KEYS */;
+ALTER TABLE `ar_internal_metadata` DISABLE KEYS;
 INSERT INTO `ar_internal_metadata` VALUES
 ('environment','test','2019-09-23 11:40:09.041237','2019-09-23 11:40:09.041237'),
 ('schema_sha1','20322dd1d0bd0b11663a6e1117d762c4eb418216','2019-09-23 11:40:09.067337','2019-09-23 11:40:09.067337');
-/*!40000 ALTER TABLE `ar_internal_metadata` ENABLE KEYS */;
+ALTER TABLE `ar_internal_metadata` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -184,8 +184,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `assessments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `assessments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `end_date` datetime DEFAULT NULL,
@@ -199,7 +199,7 @@ CREATE TABLE `assessments` (
   KEY `index_assessments_on_project_id` (`project_id`),
   CONSTRAINT `fk_rails_1acaaff98a` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `assessments`
@@ -207,8 +207,8 @@ CREATE TABLE `assessments` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `assessments` WRITE;
-/*!40000 ALTER TABLE `assessments` DISABLE KEYS */;
-/*!40000 ALTER TABLE `assessments` ENABLE KEYS */;
+ALTER TABLE `assessments` DISABLE KEYS;
+ALTER TABLE `assessments` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -218,8 +218,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `assignments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `assignments` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -248,7 +248,7 @@ CREATE TABLE `assignments` (
   CONSTRAINT `fk_rails_4d3d2c839c` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`),
   CONSTRAINT `fk_rails_7efcd7af22` FOREIGN KEY (`rubric_id`) REFERENCES `rubrics` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `assignments`
@@ -256,8 +256,8 @@ CREATE TABLE `assignments` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `assignments` WRITE;
-/*!40000 ALTER TABLE `assignments` DISABLE KEYS */;
-/*!40000 ALTER TABLE `assignments` ENABLE KEYS */;
+ALTER TABLE `assignments` DISABLE KEYS;
+ALTER TABLE `assignments` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -267,8 +267,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `behaviors`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `behaviors` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name_en` varchar(255) DEFAULT NULL,
@@ -281,7 +281,7 @@ CREATE TABLE `behaviors` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_behaviors_on_name_en` (`name_en`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `behaviors`
@@ -289,7 +289,7 @@ CREATE TABLE `behaviors` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `behaviors` WRITE;
-/*!40000 ALTER TABLE `behaviors` DISABLE KEYS */;
+ALTER TABLE `behaviors` DISABLE KEYS;
 INSERT INTO `behaviors` VALUES
 (1,'Equal participation','Each group member\'s contributions toward the group\'s effort are roughly equal. There will be variability in the types of contributions, and individuals may see ups and downs, but the overall responsibility is being fairly shared. <i>If no other behavior is clearly dominant, select this option</i>\n','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL,NULL,0),
 (2,'Ganging up on the task','This is when only one member of the group engages with the task at hand and the others actively avoid it.  The engaged member becomes overwhelmed, and joins the rest of the group in avoidance activities.\n','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL,NULL,0),
@@ -297,7 +297,7 @@ INSERT INTO `behaviors` VALUES
 (4,'Social loafing','This is when an individual consistently under-contributes to the efforts of the group to achieve its goals. This forces other group members to do extra work so the task can be completed successfully.\n','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL,NULL,0),
 (5,'I don\'t know','I am not sure which group behavior dominates this entry, but it is not equal participation.\n','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL,NULL,0),
 (6,'Other','This entry indicates a behavior that is not listed and I will enter it in myself.\n','2019-09-23 11:40:16','2020-06-21 03:46:02',NULL,NULL,1);
-/*!40000 ALTER TABLE `behaviors` ENABLE KEYS */;
+ALTER TABLE `behaviors` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -307,8 +307,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `bingo_boards`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `bingo_boards` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `bingo_game_id` int(11) DEFAULT NULL,
@@ -326,7 +326,7 @@ CREATE TABLE `bingo_boards` (
   CONSTRAINT `fk_rails_1575529b02` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
   CONSTRAINT `fk_rails_9eacbd2686` FOREIGN KEY (`bingo_game_id`) REFERENCES `bingo_games` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `bingo_boards`
@@ -334,8 +334,8 @@ CREATE TABLE `bingo_boards` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `bingo_boards` WRITE;
-/*!40000 ALTER TABLE `bingo_boards` DISABLE KEYS */;
-/*!40000 ALTER TABLE `bingo_boards` ENABLE KEYS */;
+ALTER TABLE `bingo_boards` DISABLE KEYS;
+ALTER TABLE `bingo_boards` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -345,8 +345,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `bingo_cells`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `bingo_cells` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `bingo_board_id` int(11) DEFAULT NULL,
@@ -367,7 +367,7 @@ CREATE TABLE `bingo_cells` (
   CONSTRAINT `fk_rails_a288276ba8` FOREIGN KEY (`candidate_id`) REFERENCES `candidates` (`id`),
   CONSTRAINT `fk_rails_e4577d19a4` FOREIGN KEY (`concept_id`) REFERENCES `concepts` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `bingo_cells`
@@ -375,8 +375,8 @@ CREATE TABLE `bingo_cells` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `bingo_cells` WRITE;
-/*!40000 ALTER TABLE `bingo_cells` DISABLE KEYS */;
-/*!40000 ALTER TABLE `bingo_cells` ENABLE KEYS */;
+ALTER TABLE `bingo_cells` DISABLE KEYS;
+ALTER TABLE `bingo_cells` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -386,8 +386,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `bingo_games`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `bingo_games` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `topic` varchar(255) DEFAULT NULL,
@@ -417,7 +417,7 @@ CREATE TABLE `bingo_games` (
   CONSTRAINT `fk_rails_9b5d9b6428` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`),
   CONSTRAINT `fk_rails_d94c8b95ab` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `bingo_games`
@@ -425,8 +425,8 @@ CREATE TABLE `bingo_games` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `bingo_games` WRITE;
-/*!40000 ALTER TABLE `bingo_games` DISABLE KEYS */;
-/*!40000 ALTER TABLE `bingo_games` ENABLE KEYS */;
+ALTER TABLE `bingo_games` DISABLE KEYS;
+ALTER TABLE `bingo_games` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -436,8 +436,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `candidate_feedbacks`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `candidate_feedbacks` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name_en` varchar(255) DEFAULT NULL,
@@ -451,7 +451,7 @@ CREATE TABLE `candidate_feedbacks` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_candidate_feedbacks_on_name_en` (`name_en`)
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `candidate_feedbacks`
@@ -459,7 +459,7 @@ CREATE TABLE `candidate_feedbacks` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `candidate_feedbacks` WRITE;
-/*!40000 ALTER TABLE `candidate_feedbacks` DISABLE KEYS */;
+ALTER TABLE `candidate_feedbacks` DISABLE KEYS;
 INSERT INTO `candidate_feedbacks` VALUES
 (1,'Acceptable','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL,'You\'ve accurately identified and defined an important term related  to the stated topic.\n',NULL,100,1),
 (2,'Definition: Incorrect','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL,'You\'ve identified an important term related to the stated topic, but the definition is wrong.\n',NULL,50,2),
@@ -475,7 +475,7 @@ INSERT INTO `candidate_feedbacks` VALUES
 (12,'Term: Proper Name or Product Name','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL,'Proper names and products should not be used unless they are  dominant to the point of being synonymous with a class of activity or a household name.\n',NULL,30,3),
 (13,'Term: Too specific','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL,'Terms ought to be at a conceptual level. Terms that are specific to a specific implementation should generally be avoided.\n',NULL,30,3),
 (14,'Definition: Recursive','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL,'The term was used to define itself.\n',NULL,50,2);
-/*!40000 ALTER TABLE `candidate_feedbacks` ENABLE KEYS */;
+ALTER TABLE `candidate_feedbacks` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -485,8 +485,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `candidate_lists`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `candidate_lists` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) DEFAULT NULL,
@@ -514,7 +514,7 @@ CREATE TABLE `candidate_lists` (
   CONSTRAINT `fk_rails_de17bb0877` FOREIGN KEY (`current_candidate_list_id`) REFERENCES `candidate_lists` (`id`),
   CONSTRAINT `fk_rails_ef20e72a8a` FOREIGN KEY (`bingo_game_id`) REFERENCES `bingo_games` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `candidate_lists`
@@ -522,8 +522,8 @@ CREATE TABLE `candidate_lists` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `candidate_lists` WRITE;
-/*!40000 ALTER TABLE `candidate_lists` DISABLE KEYS */;
-/*!40000 ALTER TABLE `candidate_lists` ENABLE KEYS */;
+ALTER TABLE `candidate_lists` DISABLE KEYS;
+ALTER TABLE `candidate_lists` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -533,8 +533,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `candidates`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `candidates` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `definition` text DEFAULT NULL,
@@ -561,7 +561,7 @@ CREATE TABLE `candidates` (
   CONSTRAINT `fk_rails_c2902bce54` FOREIGN KEY (`candidate_list_id`) REFERENCES `candidate_lists` (`id`),
   CONSTRAINT `fk_rails_cf78a1bfc7` FOREIGN KEY (`candidate_feedback_id`) REFERENCES `candidate_feedbacks` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `candidates`
@@ -569,8 +569,8 @@ CREATE TABLE `candidates` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `candidates` WRITE;
-/*!40000 ALTER TABLE `candidates` DISABLE KEYS */;
-/*!40000 ALTER TABLE `candidates` ENABLE KEYS */;
+ALTER TABLE `candidates` DISABLE KEYS;
+ALTER TABLE `candidates` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -580,8 +580,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `cip_codes`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `cip_codes` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `gov_code` int(11) DEFAULT NULL,
@@ -592,7 +592,7 @@ CREATE TABLE `cip_codes` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_cip_codes_on_gov_code` (`gov_code`)
 ) ENGINE=InnoDB AUTO_INCREMENT=50 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `cip_codes`
@@ -600,7 +600,7 @@ CREATE TABLE `cip_codes` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `cip_codes` WRITE;
-/*!40000 ALTER TABLE `cip_codes` DISABLE KEYS */;
+ALTER TABLE `cip_codes` DISABLE KEYS;
 INSERT INTO `cip_codes` VALUES
 (1,0,'I prefer not to answer','2019-09-23 11:40:09','2019-09-23 11:40:09',NULL),
 (2,1,'Agriculture, agriculture operations, and related sciences','2019-09-23 11:40:09','2019-09-23 11:40:09',NULL),
@@ -651,7 +651,7 @@ INSERT INTO `cip_codes` VALUES
 (47,54,'History','2019-09-23 11:40:09','2019-09-23 11:40:09',NULL),
 (48,60,'Residency programs','2019-09-23 11:40:09','2019-09-23 11:40:09',NULL),
 (49,100,'Other','2019-09-23 11:40:09','2019-09-23 11:40:09',NULL);
-/*!40000 ALTER TABLE `cip_codes` ENABLE KEYS */;
+ALTER TABLE `cip_codes` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -661,8 +661,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `concepts`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `concepts` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
@@ -675,7 +675,7 @@ CREATE TABLE `concepts` (
   UNIQUE KEY `index_concepts_on_name` (`name`),
   FULLTEXT KEY `concept_fulltext` (`name`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `concepts`
@@ -683,10 +683,10 @@ CREATE TABLE `concepts` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `concepts` WRITE;
-/*!40000 ALTER TABLE `concepts` DISABLE KEYS */;
+ALTER TABLE `concepts` DISABLE KEYS;
 INSERT INTO `concepts` VALUES
 (0,'*','2019-09-23 11:40:17','2019-09-23 11:40:17',0,0,0);
-/*!40000 ALTER TABLE `concepts` ENABLE KEYS */;
+ALTER TABLE `concepts` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -696,8 +696,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `consent_forms`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `consent_forms` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
@@ -714,7 +714,7 @@ CREATE TABLE `consent_forms` (
   KEY `index_consent_forms_on_user_id` (`user_id`),
   CONSTRAINT `fk_rails_c31f002e28` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `consent_forms`
@@ -722,8 +722,8 @@ CREATE TABLE `consent_forms` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `consent_forms` WRITE;
-/*!40000 ALTER TABLE `consent_forms` DISABLE KEYS */;
-/*!40000 ALTER TABLE `consent_forms` ENABLE KEYS */;
+ALTER TABLE `consent_forms` DISABLE KEYS;
+ALTER TABLE `consent_forms` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -733,8 +733,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `consent_logs`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `consent_logs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `accepted` tinyint(1) DEFAULT NULL,
@@ -749,7 +749,7 @@ CREATE TABLE `consent_logs` (
   CONSTRAINT `fk_rails_19c9ce8688` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
   CONSTRAINT `fk_rails_acd74e70b7` FOREIGN KEY (`consent_form_id`) REFERENCES `consent_forms` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `consent_logs`
@@ -757,8 +757,8 @@ CREATE TABLE `consent_logs` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `consent_logs` WRITE;
-/*!40000 ALTER TABLE `consent_logs` DISABLE KEYS */;
-/*!40000 ALTER TABLE `consent_logs` ENABLE KEYS */;
+ALTER TABLE `consent_logs` DISABLE KEYS;
+ALTER TABLE `consent_logs` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -768,8 +768,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `courses`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `courses` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
@@ -791,7 +791,7 @@ CREATE TABLE `courses` (
   CONSTRAINT `fk_rails_469f90a775` FOREIGN KEY (`consent_form_id`) REFERENCES `consent_forms` (`id`),
   CONSTRAINT `fk_rails_adf7d91583` FOREIGN KEY (`school_id`) REFERENCES `schools` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `courses`
@@ -799,8 +799,8 @@ CREATE TABLE `courses` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `courses` WRITE;
-/*!40000 ALTER TABLE `courses` DISABLE KEYS */;
-/*!40000 ALTER TABLE `courses` ENABLE KEYS */;
+ALTER TABLE `courses` DISABLE KEYS;
+ALTER TABLE `courses` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -810,8 +810,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `criteria`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `criteria` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `rubric_id` bigint(20) NOT NULL,
@@ -830,7 +830,7 @@ CREATE TABLE `criteria` (
   KEY `index_criteria_on_rubric_id` (`rubric_id`),
   CONSTRAINT `fk_rails_1b5cbaf9f1` FOREIGN KEY (`rubric_id`) REFERENCES `rubrics` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `criteria`
@@ -838,8 +838,8 @@ CREATE TABLE `criteria` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `criteria` WRITE;
-/*!40000 ALTER TABLE `criteria` DISABLE KEYS */;
-/*!40000 ALTER TABLE `criteria` ENABLE KEYS */;
+ALTER TABLE `criteria` DISABLE KEYS;
+ALTER TABLE `criteria` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -849,8 +849,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `delayed_jobs`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `delayed_jobs` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `priority` int(11) NOT NULL DEFAULT 0,
@@ -867,7 +867,7 @@ CREATE TABLE `delayed_jobs` (
   PRIMARY KEY (`id`),
   KEY `delayed_jobs_priority` (`priority`,`run_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `delayed_jobs`
@@ -875,8 +875,8 @@ CREATE TABLE `delayed_jobs` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `delayed_jobs` WRITE;
-/*!40000 ALTER TABLE `delayed_jobs` DISABLE KEYS */;
-/*!40000 ALTER TABLE `delayed_jobs` ENABLE KEYS */;
+ALTER TABLE `delayed_jobs` DISABLE KEYS;
+ALTER TABLE `delayed_jobs` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -886,8 +886,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `diagnoses`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `diagnoses` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `behavior_id` int(11) DEFAULT NULL,
@@ -905,7 +905,7 @@ CREATE TABLE `diagnoses` (
   CONSTRAINT `fk_rails_bd0a7bfb68` FOREIGN KEY (`week_id`) REFERENCES `weeks` (`id`),
   CONSTRAINT `fk_rails_fa8e1883d2` FOREIGN KEY (`behavior_id`) REFERENCES `behaviors` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `diagnoses`
@@ -913,8 +913,8 @@ CREATE TABLE `diagnoses` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `diagnoses` WRITE;
-/*!40000 ALTER TABLE `diagnoses` DISABLE KEYS */;
-/*!40000 ALTER TABLE `diagnoses` ENABLE KEYS */;
+ALTER TABLE `diagnoses` DISABLE KEYS;
+ALTER TABLE `diagnoses` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -924,8 +924,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `emails`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `emails` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `user_id` int(11) DEFAULT NULL,
@@ -942,7 +942,7 @@ CREATE TABLE `emails` (
   KEY `index_emails_on_user_id` (`user_id`),
   CONSTRAINT `fk_rails_214d0d0665` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `emails`
@@ -950,10 +950,10 @@ CREATE TABLE `emails` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `emails` WRITE;
-/*!40000 ALTER TABLE `emails` DISABLE KEYS */;
+ALTER TABLE `emails` DISABLE KEYS;
 INSERT INTO `emails` VALUES
 (1,1,'micah.modell@gmail.com',1,NULL,NULL,'2019-09-23 11:40:17',NULL,'2019-09-23 11:40:17','2019-09-23 11:40:17');
-/*!40000 ALTER TABLE `emails` ENABLE KEYS */;
+ALTER TABLE `emails` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -963,8 +963,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `experiences`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `experiences` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `course_id` int(11) DEFAULT NULL,
@@ -986,7 +986,7 @@ CREATE TABLE `experiences` (
   KEY `index_experiences_on_course_id` (`course_id`),
   CONSTRAINT `fk_rails_23ce752422` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `experiences`
@@ -994,8 +994,8 @@ CREATE TABLE `experiences` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `experiences` WRITE;
-/*!40000 ALTER TABLE `experiences` DISABLE KEYS */;
-/*!40000 ALTER TABLE `experiences` ENABLE KEYS */;
+ALTER TABLE `experiences` DISABLE KEYS;
+ALTER TABLE `experiences` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1005,8 +1005,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `factor_packs`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `factor_packs` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name_en` varchar(255) DEFAULT NULL,
@@ -1018,7 +1018,7 @@ CREATE TABLE `factor_packs` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_factor_packs_on_name_en` (`name_en`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `factor_packs`
@@ -1026,13 +1026,13 @@ CREATE TABLE `factor_packs` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `factor_packs` WRITE;
-/*!40000 ALTER TABLE `factor_packs` DISABLE KEYS */;
+ALTER TABLE `factor_packs` DISABLE KEYS;
 INSERT INTO `factor_packs` VALUES
 (1,'Simple','Borrowed from Goldfinch','2019-09-23 11:40:09','2019-09-23 11:40:09','단순한','Goldfinch에서 빌린'),
 (2,'Original','My earliest formulation','2019-09-23 11:40:09','2019-09-23 11:40:09','실물','나의 가장 초기의 배합'),
 (3,'Distilled I','Distillation of factors from 23 sources','2019-09-23 11:40:09','2019-09-23 11:40:09','증류 한','23 개 출처의 요인 증류'),
 (4,'AECT 2023','Distillation of factors from 100+ sources. Presented at Association for Educational Communications Technologists Annual Meeting, 2023.\n','2023-09-23 16:34:41','2023-09-23 16:34:41',NULL,NULL);
-/*!40000 ALTER TABLE `factor_packs` ENABLE KEYS */;
+ALTER TABLE `factor_packs` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1042,8 +1042,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `factors`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `factors` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `description_en` text DEFAULT NULL,
@@ -1058,7 +1058,7 @@ CREATE TABLE `factors` (
   KEY `index_factors_on_factor_pack_id` (`factor_pack_id`),
   CONSTRAINT `fk_rails_532f0f9a0e` FOREIGN KEY (`factor_pack_id`) REFERENCES `factor_packs` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `factors`
@@ -1066,7 +1066,7 @@ CREATE TABLE `factors` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `factors` WRITE;
-/*!40000 ALTER TABLE `factors` DISABLE KEYS */;
+ALTER TABLE `factors` DISABLE KEYS;
 INSERT INTO `factors` VALUES
 (1,'Helped to organize the group\'s members and activities.','Organizing','2019-09-23 11:40:16','2019-09-23 11:40:16','조직',NULL,1),
 (2,'Understanding what was required of the group and of the individual group members.\n','Understanding requirements','2019-09-23 11:40:16','2019-09-23 11:40:16','요구 사항 이해',NULL,1),
@@ -1095,7 +1095,7 @@ INSERT INTO `factors` VALUES
 (25,'Considers the tasks required to progress towards meeting objectives and works to develop, communicate and track progress towards achieving milestones - adapting approach as warranted.\n','Develops and implements strategy','2023-09-23 16:34:41','2023-09-23 16:34:41',NULL,NULL,4),
 (26,'Actively generates and/or seeks out creative solutions to the problem(s) facing the team. Entertains all possibilities.\n','Considers alternate approaches and/or perspectives','2023-09-23 16:34:41','2023-09-23 16:34:41',NULL,NULL,4),
 (27,'interrogates the objectives and the problem space to develop and share a thorough understanding of the challenge(s) facing the team.\n','Contributes towards understanding goals/requirements','2023-09-23 16:34:41','2023-09-23 16:34:41',NULL,NULL,4);
-/*!40000 ALTER TABLE `factors` ENABLE KEYS */;
+ALTER TABLE `factors` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1105,8 +1105,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `genders`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `genders` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name_en` varchar(255) DEFAULT NULL,
@@ -1117,7 +1117,7 @@ CREATE TABLE `genders` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_genders_on_name_en` (`name_en`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `genders`
@@ -1125,13 +1125,13 @@ CREATE TABLE `genders` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `genders` WRITE;
-/*!40000 ALTER TABLE `genders` DISABLE KEYS */;
+ALTER TABLE `genders` DISABLE KEYS;
 INSERT INTO `genders` VALUES
 (1,'Male','2019-09-23 11:40:16','2019-09-23 11:40:16','남성','m'),
 (2,'Female','2019-09-23 11:40:16','2019-09-23 11:40:16','여자','f'),
 (3,'Non-binary','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL,'nb'),
 (4,'I\'d prefer not to answer','2019-09-23 11:40:16','2019-09-23 11:40:16','나는 대답하지 않는 것을 좋아한다','__');
-/*!40000 ALTER TABLE `genders` ENABLE KEYS */;
+ALTER TABLE `genders` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1141,8 +1141,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `group_revisions`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `group_revisions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `group_id` int(11) DEFAULT NULL,
@@ -1154,7 +1154,7 @@ CREATE TABLE `group_revisions` (
   KEY `index_group_revisions_on_group_id` (`group_id`),
   CONSTRAINT `fk_rails_11f61fffa5` FOREIGN KEY (`group_id`) REFERENCES `groups` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `group_revisions`
@@ -1162,8 +1162,8 @@ CREATE TABLE `group_revisions` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `group_revisions` WRITE;
-/*!40000 ALTER TABLE `group_revisions` DISABLE KEYS */;
-/*!40000 ALTER TABLE `group_revisions` ENABLE KEYS */;
+ALTER TABLE `group_revisions` DISABLE KEYS;
+ALTER TABLE `group_revisions` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1173,8 +1173,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `groups`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `groups` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
@@ -1187,7 +1187,7 @@ CREATE TABLE `groups` (
   KEY `index_groups_on_project_id` (`project_id`),
   CONSTRAINT `fk_rails_19a2103fc3` FOREIGN KEY (`project_id`) REFERENCES `projects` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `groups`
@@ -1195,8 +1195,8 @@ CREATE TABLE `groups` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `groups` WRITE;
-/*!40000 ALTER TABLE `groups` DISABLE KEYS */;
-/*!40000 ALTER TABLE `groups` ENABLE KEYS */;
+ALTER TABLE `groups` DISABLE KEYS;
+ALTER TABLE `groups` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1206,8 +1206,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `groups_users`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `groups_users` (
   `user_id` int(11) NOT NULL,
   `group_id` int(11) NOT NULL,
@@ -1216,7 +1216,7 @@ CREATE TABLE `groups_users` (
   CONSTRAINT `fk_rails_4e63edbd27` FOREIGN KEY (`group_id`) REFERENCES `groups` (`id`),
   CONSTRAINT `fk_rails_8546c71994` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `groups_users`
@@ -1224,8 +1224,8 @@ CREATE TABLE `groups_users` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `groups_users` WRITE;
-/*!40000 ALTER TABLE `groups_users` DISABLE KEYS */;
-/*!40000 ALTER TABLE `groups_users` ENABLE KEYS */;
+ALTER TABLE `groups_users` DISABLE KEYS;
+ALTER TABLE `groups_users` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1235,8 +1235,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `home_countries`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `home_countries` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
@@ -1247,7 +1247,7 @@ CREATE TABLE `home_countries` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_home_countries_on_code` (`code`)
 ) ENGINE=InnoDB AUTO_INCREMENT=250 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `home_countries`
@@ -1255,7 +1255,7 @@ CREATE TABLE `home_countries` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `home_countries` WRITE;
-/*!40000 ALTER TABLE `home_countries` DISABLE KEYS */;
+ALTER TABLE `home_countries` DISABLE KEYS;
 INSERT INTO `home_countries` VALUES
 (1,'Andorra','AD',0,'2019-09-23 11:40:09','2019-09-23 11:40:09'),
 (2,'United Arab Emirates','AE',0,'2019-09-23 11:40:09','2019-09-23 11:40:09'),
@@ -1506,7 +1506,7 @@ INSERT INTO `home_countries` VALUES
 (247,'Zambia','ZM',0,'2019-09-23 11:40:09','2019-09-23 11:40:09'),
 (248,'Zimbabwe','ZW',0,'2019-09-23 11:40:09','2019-09-23 11:40:09'),
 (249,'I prefer not to specify my country','__',1,'2019-09-23 11:40:09','2019-09-23 11:40:09');
-/*!40000 ALTER TABLE `home_countries` ENABLE KEYS */;
+ALTER TABLE `home_countries` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -1516,8 +1516,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `home_states`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `home_states` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `home_country_id` int(11) DEFAULT NULL,
@@ -1531,7 +1531,7 @@ CREATE TABLE `home_states` (
   KEY `index_home_states_on_home_country_id` (`home_country_id`),
   CONSTRAINT `fk_rails_222b6d20a6` FOREIGN KEY (`home_country_id`) REFERENCES `home_countries` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2735 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `home_states`
@@ -1539,7 +1539,7 @@ CREATE TABLE `home_states` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `home_states` WRITE;
-/*!40000 ALTER TABLE `home_states` DISABLE KEYS */;
+ALTER TABLE `home_states` DISABLE KEYS;
 INSERT INTO `home_states` VALUES
 (1,249,'not applicable','--:__',0,'2019-09-23 11:40:09','2019-09-23 11:40:09'),
 (2,1,'Canillo','02:AD',0,'2019-09-23 11:40:09','2019-09-23 11:40:09'),
@@ -4275,7 +4275,7 @@ INSERT INTO `home_states` VALUES
 (2732,248,'Matabeleland South Province','MS:ZW',0,'2019-09-23 11:40:16','2019-09-23 11:40:16'),
 (2733,248,'Mashonaland West','MW:ZW',0,'2019-09-23 11:40:16','2019-09-23 11:40:16'),
 (2734,248,'I prefer not to specify the state','__:ZW',1,'2019-09-23 11:40:16','2019-09-23 11:40:16');
-/*!40000 ALTER TABLE `home_states` ENABLE KEYS */;
+ALTER TABLE `home_states` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4285,8 +4285,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `installments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `installments` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `inst_date` datetime DEFAULT NULL,
@@ -4308,7 +4308,7 @@ CREATE TABLE `installments` (
   CONSTRAINT `fk_rails_1a7eeb8754` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
   CONSTRAINT `fk_rails_8c4f898425` FOREIGN KEY (`assessment_id`) REFERENCES `assessments` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `installments`
@@ -4316,8 +4316,8 @@ CREATE TABLE `installments` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `installments` WRITE;
-/*!40000 ALTER TABLE `installments` DISABLE KEYS */;
-/*!40000 ALTER TABLE `installments` ENABLE KEYS */;
+ALTER TABLE `installments` DISABLE KEYS;
+ALTER TABLE `installments` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4327,8 +4327,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `keypairs`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `keypairs` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `jwk_kid` varchar(255) NOT NULL,
@@ -4342,7 +4342,7 @@ CREATE TABLE `keypairs` (
   UNIQUE KEY `index_keypairs_on_jwk_kid` (`jwk_kid`),
   KEY `index_keypairs_on_created_at` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `keypairs`
@@ -4350,8 +4350,8 @@ CREATE TABLE `keypairs` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `keypairs` WRITE;
-/*!40000 ALTER TABLE `keypairs` DISABLE KEYS */;
-/*!40000 ALTER TABLE `keypairs` ENABLE KEYS */;
+ALTER TABLE `keypairs` DISABLE KEYS;
+ALTER TABLE `keypairs` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4361,8 +4361,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `languages`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `languages` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `code` varchar(255) DEFAULT NULL,
@@ -4373,7 +4373,7 @@ CREATE TABLE `languages` (
   UNIQUE KEY `index_languages_on_code` (`code`),
   UNIQUE KEY `index_languages_on_name_en` (`name_en`)
 ) ENGINE=InnoDB AUTO_INCREMENT=187 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `languages`
@@ -4381,7 +4381,7 @@ CREATE TABLE `languages` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `languages` WRITE;
-/*!40000 ALTER TABLE `languages` DISABLE KEYS */;
+ALTER TABLE `languages` DISABLE KEYS;
 INSERT INTO `languages` VALUES
 (1,'aa','Afar','아파르어',0),
 (2,'ab','Abkhazian','압하스어',0),
@@ -4569,7 +4569,7 @@ INSERT INTO `languages` VALUES
 (184,'za','Zhuang; Chuang','좡어',0),
 (185,'zu','Zulu','줄루어',0),
 (186,'__','I prefer not to answer',NULL,0);
-/*!40000 ALTER TABLE `languages` ENABLE KEYS */;
+ALTER TABLE `languages` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4579,8 +4579,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `lti_connections`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `lti_connections` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `connectable_type` varchar(255) NOT NULL,
@@ -4595,7 +4595,7 @@ CREATE TABLE `lti_connections` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_lti_connections_on_connectable` (`connectable_type`,`connectable_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `lti_connections`
@@ -4603,8 +4603,8 @@ CREATE TABLE `lti_connections` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `lti_connections` WRITE;
-/*!40000 ALTER TABLE `lti_connections` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lti_connections` ENABLE KEYS */;
+ALTER TABLE `lti_connections` DISABLE KEYS;
+ALTER TABLE `lti_connections` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4614,8 +4614,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `lti_deployments`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `lti_deployments` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `issuer` varchar(255) NOT NULL,
@@ -4631,7 +4631,7 @@ CREATE TABLE `lti_deployments` (
   UNIQUE KEY `index_lti_deployments_on_issuer_and_client_id` (`issuer`,`client_id`),
   KEY `index_lti_deployments_on_deployment_id` (`deployment_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `lti_deployments`
@@ -4639,8 +4639,8 @@ CREATE TABLE `lti_deployments` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `lti_deployments` WRITE;
-/*!40000 ALTER TABLE `lti_deployments` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lti_deployments` ENABLE KEYS */;
+ALTER TABLE `lti_deployments` DISABLE KEYS;
+ALTER TABLE `lti_deployments` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4650,8 +4650,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `lti_nonces`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `lti_nonces` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `created_at` datetime(6) NOT NULL,
@@ -4663,7 +4663,7 @@ CREATE TABLE `lti_nonces` (
   UNIQUE KEY `index_lti_nonces_on_state` (`state`),
   KEY `index_lti_nonces_on_expires_at` (`expires_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `lti_nonces`
@@ -4671,8 +4671,8 @@ CREATE TABLE `lti_nonces` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `lti_nonces` WRITE;
-/*!40000 ALTER TABLE `lti_nonces` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lti_nonces` ENABLE KEYS */;
+ALTER TABLE `lti_nonces` DISABLE KEYS;
+ALTER TABLE `lti_nonces` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4682,8 +4682,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `lti_resource_links`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `lti_resource_links` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `lti_deployment_id` bigint(20) NOT NULL,
@@ -4707,7 +4707,7 @@ CREATE TABLE `lti_resource_links` (
   CONSTRAINT `fk_rails_lti_rl_course` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`),
   CONSTRAINT `fk_rails_lti_rl_deployment` FOREIGN KEY (`lti_deployment_id`) REFERENCES `lti_deployments` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `lti_resource_links`
@@ -4715,8 +4715,8 @@ CREATE TABLE `lti_resource_links` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `lti_resource_links` WRITE;
-/*!40000 ALTER TABLE `lti_resource_links` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lti_resource_links` ENABLE KEYS */;
+ALTER TABLE `lti_resource_links` DISABLE KEYS;
+ALTER TABLE `lti_resource_links` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4726,8 +4726,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `narratives`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `narratives` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `member_en` varchar(255) DEFAULT NULL,
@@ -4739,7 +4739,7 @@ CREATE TABLE `narratives` (
   KEY `index_narratives_on_scenario_id` (`scenario_id`),
   CONSTRAINT `fk_rails_da4a9ae69b` FOREIGN KEY (`scenario_id`) REFERENCES `scenarios` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `narratives`
@@ -4747,7 +4747,7 @@ CREATE TABLE `narratives` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `narratives` WRITE;
-/*!40000 ALTER TABLE `narratives` DISABLE KEYS */;
+ALTER TABLE `narratives` DISABLE KEYS;
 INSERT INTO `narratives` VALUES
 (1,'Natasha',1,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
 (2,'Anika',1,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
@@ -4761,7 +4761,7 @@ INSERT INTO `narratives` VALUES
 (10,'Marie',3,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
 (11,'Hannah',3,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
 (12,'Iain',3,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL);
-/*!40000 ALTER TABLE `narratives` ENABLE KEYS */;
+ALTER TABLE `narratives` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4771,8 +4771,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `projects`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `projects` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) DEFAULT NULL,
@@ -4797,7 +4797,7 @@ CREATE TABLE `projects` (
   CONSTRAINT `fk_rails_589498d3ea` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`),
   CONSTRAINT `fk_rails_c64048b0e4` FOREIGN KEY (`factor_pack_id`) REFERENCES `factor_packs` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `projects`
@@ -4805,8 +4805,8 @@ CREATE TABLE `projects` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `projects` WRITE;
-/*!40000 ALTER TABLE `projects` DISABLE KEYS */;
-/*!40000 ALTER TABLE `projects` ENABLE KEYS */;
+ALTER TABLE `projects` DISABLE KEYS;
+ALTER TABLE `projects` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4816,8 +4816,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `quotes`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `quotes` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `text_en` varchar(255) DEFAULT NULL,
@@ -4826,7 +4826,7 @@ CREATE TABLE `quotes` (
   `updated_at` datetime NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `quotes`
@@ -4834,7 +4834,7 @@ CREATE TABLE `quotes` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `quotes` WRITE;
-/*!40000 ALTER TABLE `quotes` DISABLE KEYS */;
+ALTER TABLE `quotes` DISABLE KEYS;
 INSERT INTO `quotes` VALUES
 (1,'Alone we can do so little; together we can do so much.','Helen Keller','2019-09-23 11:40:17','2019-09-23 11:40:17'),
 (2,'If I have seen further, it is by standing on the shoulders of giants.\n','Isaac Newton','2019-09-23 11:40:17','2019-09-23 11:40:17'),
@@ -4894,7 +4894,7 @@ INSERT INTO `quotes` VALUES
 (56,'Never doubt that a small group of thoughtful, committed citizens can change the world; indeed, it\'s the only thing that ever has.\n','Margaret Mead','2019-09-23 11:40:17','2019-09-23 11:40:17'),
 (57,'Thoroughly to teach another is the best way to learn for yourself.\n','Tryon Edwards','2019-09-23 11:40:17','2019-09-23 11:40:17'),
 (58,'You may have the greatest bunch of individual stars in the world, but if they don\'t play together, the club won\'t be worth a dime.\n','Babe Ruth','2019-09-23 11:40:17','2019-09-23 11:40:17');
-/*!40000 ALTER TABLE `quotes` ENABLE KEYS */;
+ALTER TABLE `quotes` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4904,8 +4904,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `reactions`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `reactions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `behavior_id` int(11) DEFAULT NULL,
@@ -4930,7 +4930,7 @@ CREATE TABLE `reactions` (
   CONSTRAINT `fk_rails_c7ec08af40` FOREIGN KEY (`behavior_id`) REFERENCES `behaviors` (`id`),
   CONSTRAINT `fk_rails_e65aaa237a` FOREIGN KEY (`narrative_id`) REFERENCES `narratives` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `reactions`
@@ -4938,8 +4938,8 @@ CREATE TABLE `reactions` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `reactions` WRITE;
-/*!40000 ALTER TABLE `reactions` DISABLE KEYS */;
-/*!40000 ALTER TABLE `reactions` ENABLE KEYS */;
+ALTER TABLE `reactions` DISABLE KEYS;
+ALTER TABLE `reactions` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4949,8 +4949,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `rosters`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `rosters` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `role` int(11) NOT NULL DEFAULT 4,
@@ -4968,7 +4968,7 @@ CREATE TABLE `rosters` (
   CONSTRAINT `fk_rails_51ff61356a` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`),
   CONSTRAINT `fk_rails_c39627e3e4` FOREIGN KEY (`course_id`) REFERENCES `courses` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `rosters`
@@ -4976,8 +4976,8 @@ CREATE TABLE `rosters` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `rosters` WRITE;
-/*!40000 ALTER TABLE `rosters` DISABLE KEYS */;
-/*!40000 ALTER TABLE `rosters` ENABLE KEYS */;
+ALTER TABLE `rosters` DISABLE KEYS;
+ALTER TABLE `rosters` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -4987,8 +4987,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `rubric_row_feedbacks`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `rubric_row_feedbacks` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `submission_feedback_id` bigint(20) NOT NULL,
@@ -5003,7 +5003,7 @@ CREATE TABLE `rubric_row_feedbacks` (
   CONSTRAINT `fk_rails_2becac031c` FOREIGN KEY (`criterium_id`) REFERENCES `criteria` (`id`),
   CONSTRAINT `fk_rails_92e9fd5270` FOREIGN KEY (`submission_feedback_id`) REFERENCES `submission_feedbacks` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `rubric_row_feedbacks`
@@ -5011,8 +5011,8 @@ CREATE TABLE `rubric_row_feedbacks` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `rubric_row_feedbacks` WRITE;
-/*!40000 ALTER TABLE `rubric_row_feedbacks` DISABLE KEYS */;
-/*!40000 ALTER TABLE `rubric_row_feedbacks` ENABLE KEYS */;
+ALTER TABLE `rubric_row_feedbacks` DISABLE KEYS;
+ALTER TABLE `rubric_row_feedbacks` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5022,8 +5022,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `rubrics`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `rubrics` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -5048,7 +5048,7 @@ CREATE TABLE `rubrics` (
   CONSTRAINT `fk_rails_28ec4c65ca` FOREIGN KEY (`school_id`) REFERENCES `schools` (`id`),
   CONSTRAINT `fk_rails_b5b6f45923` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `rubrics`
@@ -5056,8 +5056,8 @@ CREATE TABLE `rubrics` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `rubrics` WRITE;
-/*!40000 ALTER TABLE `rubrics` DISABLE KEYS */;
-/*!40000 ALTER TABLE `rubrics` ENABLE KEYS */;
+ALTER TABLE `rubrics` DISABLE KEYS;
+ALTER TABLE `rubrics` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5067,8 +5067,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `scenarios`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `scenarios` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name_en` varchar(255) DEFAULT NULL,
@@ -5080,7 +5080,7 @@ CREATE TABLE `scenarios` (
   KEY `index_scenarios_on_behavior_id` (`behavior_id`),
   CONSTRAINT `fk_rails_cb659c3c70` FOREIGN KEY (`behavior_id`) REFERENCES `behaviors` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `scenarios`
@@ -5088,12 +5088,12 @@ CREATE TABLE `scenarios` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `scenarios` WRITE;
-/*!40000 ALTER TABLE `scenarios` DISABLE KEYS */;
+ALTER TABLE `scenarios` DISABLE KEYS;
 INSERT INTO `scenarios` VALUES
 (1,'Equal Participation',1,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
 (2,'Group Domination',3,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
 (3,'Social Loafing',4,'2019-09-23 11:40:16','2019-09-23 11:40:16',NULL);
-/*!40000 ALTER TABLE `scenarios` ENABLE KEYS */;
+ALTER TABLE `scenarios` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5103,13 +5103,13 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `schema_migrations`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `schema_migrations` (
   `version` varchar(255) NOT NULL,
   PRIMARY KEY (`version`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `schema_migrations`
@@ -5117,7 +5117,7 @@ CREATE TABLE `schema_migrations` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `schema_migrations` WRITE;
-/*!40000 ALTER TABLE `schema_migrations` DISABLE KEYS */;
+ALTER TABLE `schema_migrations` DISABLE KEYS;
 INSERT INTO `schema_migrations` VALUES
 ('20170115031828'),
 ('20170115064115'),
@@ -5331,8 +5331,9 @@ INSERT INTO `schema_migrations` VALUES
 ('20260924115106'),
 ('20260924190251'),
 ('20260924220006'),
-('20260925024520');
-/*!40000 ALTER TABLE `schema_migrations` ENABLE KEYS */;
+('20260925024520'),
+('20261202000000');
+ALTER TABLE `schema_migrations` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5342,8 +5343,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `schools`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `schools` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `description` text DEFAULT NULL,
@@ -5356,7 +5357,7 @@ CREATE TABLE `schools` (
   `rubrics_count` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `schools`
@@ -5364,11 +5365,11 @@ CREATE TABLE `schools` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `schools` WRITE;
-/*!40000 ALTER TABLE `schools` DISABLE KEYS */;
+ALTER TABLE `schools` DISABLE KEYS;
 INSERT INTO `schools` VALUES
 (1,'A large, Midwestern university','Indiana University','2019-09-23 11:40:16','2019-09-23 11:40:16','Eayo institute','UTC',0,0),
 (2,'The State University of New York, Korea','SUNY Korea','2019-09-23 11:40:16','2019-09-23 11:40:16','Quatz institute','Seoul',0,0);
-/*!40000 ALTER TABLE `schools` ENABLE KEYS */;
+ALTER TABLE `schools` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5378,8 +5379,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `sessions`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `sessions` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `session_id` varchar(255) NOT NULL,
@@ -5390,7 +5391,7 @@ CREATE TABLE `sessions` (
   UNIQUE KEY `index_sessions_on_session_id` (`session_id`),
   KEY `index_sessions_on_updated_at` (`updated_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `sessions`
@@ -5398,8 +5399,8 @@ CREATE TABLE `sessions` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `sessions` WRITE;
-/*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
-/*!40000 ALTER TABLE `sessions` ENABLE KEYS */;
+ALTER TABLE `sessions` DISABLE KEYS;
+ALTER TABLE `sessions` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5409,8 +5410,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `solid_cable_messages`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `solid_cable_messages` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `channel` varbinary(1024) NOT NULL,
@@ -5422,7 +5423,7 @@ CREATE TABLE `solid_cable_messages` (
   KEY `index_solid_cable_messages_on_channel_hash` (`channel_hash`),
   KEY `index_solid_cable_messages_on_created_at` (`created_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_uca1400_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `solid_cable_messages`
@@ -5430,8 +5431,8 @@ CREATE TABLE `solid_cable_messages` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `solid_cable_messages` WRITE;
-/*!40000 ALTER TABLE `solid_cable_messages` DISABLE KEYS */;
-/*!40000 ALTER TABLE `solid_cable_messages` ENABLE KEYS */;
+ALTER TABLE `solid_cable_messages` DISABLE KEYS;
+ALTER TABLE `solid_cable_messages` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5441,8 +5442,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `styles`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `styles` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name_en` varchar(255) DEFAULT NULL,
@@ -5453,7 +5454,7 @@ CREATE TABLE `styles` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `index_styles_on_name_en` (`name_en`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `styles`
@@ -5461,11 +5462,11 @@ CREATE TABLE `styles` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `styles` WRITE;
-/*!40000 ALTER TABLE `styles` DISABLE KEYS */;
+ALTER TABLE `styles` DISABLE KEYS;
 INSERT INTO `styles` VALUES
 (1,'Default','new','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
 (2,'Sliders (simple)','slider_basic','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL);
-/*!40000 ALTER TABLE `styles` ENABLE KEYS */;
+ALTER TABLE `styles` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5475,8 +5476,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `submission_feedbacks`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `submission_feedbacks` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `submission_id` bigint(20) NOT NULL,
@@ -5487,7 +5488,7 @@ CREATE TABLE `submission_feedbacks` (
   KEY `index_submission_feedbacks_on_submission_id` (`submission_id`),
   CONSTRAINT `fk_rails_a037d179be` FOREIGN KEY (`submission_id`) REFERENCES `submissions` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `submission_feedbacks`
@@ -5495,8 +5496,8 @@ CREATE TABLE `submission_feedbacks` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `submission_feedbacks` WRITE;
-/*!40000 ALTER TABLE `submission_feedbacks` DISABLE KEYS */;
-/*!40000 ALTER TABLE `submission_feedbacks` ENABLE KEYS */;
+ALTER TABLE `submission_feedbacks` DISABLE KEYS;
+ALTER TABLE `submission_feedbacks` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5506,8 +5507,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `submissions`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `submissions` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `submitted` datetime(6) DEFAULT NULL,
@@ -5534,7 +5535,7 @@ CREATE TABLE `submissions` (
   CONSTRAINT `fk_rails_61cac0823d` FOREIGN KEY (`assignment_id`) REFERENCES `assignments` (`id`),
   CONSTRAINT `fk_rails_8d85741475` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `submissions`
@@ -5542,8 +5543,8 @@ CREATE TABLE `submissions` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `submissions` WRITE;
-/*!40000 ALTER TABLE `submissions` DISABLE KEYS */;
-/*!40000 ALTER TABLE `submissions` ENABLE KEYS */;
+ALTER TABLE `submissions` DISABLE KEYS;
+ALTER TABLE `submissions` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5553,8 +5554,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `users`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `encrypted_password` varchar(255) NOT NULL DEFAULT '',
@@ -5621,7 +5622,7 @@ CREATE TABLE `users` (
   CONSTRAINT `fk_rails_570f5e37b9` FOREIGN KEY (`home_state_id`) REFERENCES `home_states` (`id`),
   CONSTRAINT `fk_rails_e7d0538b2c` FOREIGN KEY (`school_id`) REFERENCES `schools` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `users`
@@ -5629,10 +5630,10 @@ CREATE TABLE `users` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `users` WRITE;
-/*!40000 ALTER TABLE `users` DISABLE KEYS */;
+ALTER TABLE `users` DISABLE KEYS;
 INSERT INTO `users` VALUES
 (1,'$2a$04$CaDetLlxhfe65uYCvlL91O7wEhBwXc5ucNtVlholavm2KpDmAmbzG',NULL,NULL,NULL,0,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,NULL,NULL,'2019-09-23 11:40:17','2020-08-11 03:13:58','Micah','Modell',NULL,NULL,'UTC',1,NULL,NULL,NULL,'Ashley','Welch',0,40,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'email','micah.modell@gmail.com',NULL,0,1,'007bff');
-/*!40000 ALTER TABLE `users` ENABLE KEYS */;
+ALTER TABLE `users` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5642,8 +5643,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `values`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `values` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `value` int(11) DEFAULT NULL,
@@ -5663,7 +5664,7 @@ CREATE TABLE `values` (
   CONSTRAINT `fk_rails_3abc1a1414` FOREIGN KEY (`installment_id`) REFERENCES `installments` (`id`),
   CONSTRAINT `fk_rails_690f376fee` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `values`
@@ -5671,8 +5672,8 @@ CREATE TABLE `values` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `values` WRITE;
-/*!40000 ALTER TABLE `values` DISABLE KEYS */;
-/*!40000 ALTER TABLE `values` ENABLE KEYS */;
+ALTER TABLE `values` DISABLE KEYS;
+ALTER TABLE `values` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
@@ -5682,8 +5683,8 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 --
 
 DROP TABLE IF EXISTS `weeks`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
 CREATE TABLE `weeks` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `narrative_id` int(11) DEFAULT NULL,
@@ -5697,7 +5698,7 @@ CREATE TABLE `weeks` (
   KEY `index_weeks_on_narrative_id` (`narrative_id`),
   CONSTRAINT `fk_rails_8ccbaf6e42` FOREIGN KEY (`narrative_id`) REFERENCES `narratives` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=169 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+SET character_set_client = @saved_cs_client;
 
 --
 -- Dumping data for table `weeks`
@@ -5705,7 +5706,7 @@ CREATE TABLE `weeks` (
 
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `weeks` WRITE;
-/*!40000 ALTER TABLE `weeks` DISABLE KEYS */;
+ALTER TABLE `weeks` DISABLE KEYS;
 INSERT INTO `weeks` VALUES
 (1,4,1,'<p> In group time, we began by setting up weekly team meetings. My group\nseems to be nice, and Anika and I shared one of our big lecture courses\nlast semester. Lionel says he just transferred into this school. The\nproject is pretty big and fairly open-ended, so we brainstormed topic ideas\nfor the rest of the time. </p>\n\n<p> Anika was pretty quiet &mdash; maybe she suggested an idea or two.\nEveryone else seemed to have a lot to say, though. Natasha\'s ideas almost\nalways made me laugh. She seems to be working hard to get outside the box\nand mostly she did it. This meant that many of her ideas weren\'t really\nuseable, but they were fun and often they helped me to come up with other\nideas, too. Toward the end of our meeting, Lionel noticed that no one was\ntaking notes, so we recounted the ideas we could remember while he wrote\nthem down and we discussed those 14 ideas. </p>\n\n<p> Before the meeting ended, we crossed off the ones that didn\'t seem to\nwork (this got rid of most of Natasha\'s) and ultimately narrowed it down to\nsix. I recommended we each look for resources on all the topics to get\nfamiliar with them. Next week, we will report back and select a topic.\nEveryone agreed with this, so we had a plan. </p>\n\n<p> After searching for about half an hour, it was pretty clear that only\ntwo of the topics really work for this project, so I focused on those. I\nfigure that if we are all working on this independently, we are likely to\ncome up with many of the same materials, so I tried not to spend too much\ntime on the ones I found easily, but rather to dig deeper instead. </p>\n','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
 (2,4,2,'<p> Anika found a lot of materials for one of the topics that I had a rough\ntime with, but Lionel and Natasha also focused on the same two as me. We\nended up with a lot of duplication, but at least we all know those topics.\nWhen we dug into what Anika found for the third topic, I couldn\'t see how\nwe would be able to use much of it &mdash; the research mostly just had\nmentions of what we needed. Even Anika seemed to mostly dismiss the topic,\nand our discussion quickly centered on our most promising two topics. </p>\n\n<p> There was a lot of discussion about which to choose &mdash; everyone\nhad an opinion. Then Natasha suggested that we try to combine them. We\nwasted about ten minutes trying to see if we could make that work, but\nultimately we couldn\'t and wound up back where we started. Our first vote\nwas split down the middle, so I decided to make a list of pros and cons. I\nmay have conveniently skewed the list in favor of my preference, but either\nway, our next vote was unanimous. Alex immediately pointed out that the\nother topic, although more exciting on the surface, would have probably\nbeen much more complicated and difficult. </p>\n\n<p> The obvious next step was to find more materials on our selected topic,\nso we figured out the major subtopics and divided them amongst ourselves.\nWe decided everyone would return next week with summaries of what they\'d\nfound to make it easier for the group to get moving quickly. To make sure\nwe didn\'t wind up with a million competing summaries for the many duplicate\nmaterials, I split up the materials we\'d already got among us. </p>\n\n<p> I found some more materials and then spent about half an hour writing\nthose summaries. The project would be big, but it is pretty straightforward\nso far. </p>\n','2019-09-23 11:40:16','2019-09-23 11:40:16',NULL),
@@ -5875,18 +5876,18 @@ INSERT INTO `weeks` VALUES
 (166,12,12,'<p> Everyone arrived on time for the meeting this week. </p>\n\n<p> We began by walking through the changes I proposed, making it clear\nthat these changes would require larger changes throughout the paper. We\ntalked about forgetting them because what we\'ve got is not wrong, but\neveryone agreed that making the changes would give us a stronger paper.\nThere just isn\'t much time &mdash; especially with everyone getting ready\nfor their final projects and exams in other classes. Fortunately, Hannah\nvolunteered to make the changes this week, if someone else would promise to\nread through it next week to make sure she didn\'t miss anything. After a\npause, John volunteered. Good that they stepped up because I don\'t have\ntime for any of this. </p>\n\n<p> This week the presentation was much better and it sounded smooth. While\nit still ran too long, we agreed that everyone will probably speak faster\nin class, and the instructor probably wouldn\'t care if we ran over a bit.\n</p>\n\n<p> I practiced a few more times during the week when I was able to find a\nmoment. </p>\n','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL),
 (167,12,13,'<p> The presentation went very smoothly. Hannah was a bit nervous, but she\nknew what she was talking about and it showed. The audience asked some good\nquestions, which showed that they understood our presentation. I answered\nmost of the questions that came our way because no one else seemed up for\nit. We should have discussed clothes beforehand, because I came wearing a\nsuit, and Marie and Hannah were both wearing dress skirts and blouses. John\nlooked out of place in his usual jeans and a sweater. </p>\n\n<p> I think we\'ll get positive feedback and good grades. Hannah shared her\nupdated version of the paper and after a quick review of the changes, which\nweren\'t huge. As promised, John took the paper home to review it more\nclosely. We ended early because I had to leave for another group and really\nthere was not much else to do. </p>\n\n<p> As we wrapped up, Marie asked John to send her a copy as soon as he\'s\nfinished so she could take one last crack at it. </p>\n','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL),
 (168,12,14,'<p> At the final meeting, we reviewed the paper to make sure it was ready\nfor submission at the end of the week. I volunteered to do a final read,\nprint the document and send it to the instructor, but Marie said she was\nnot finished with it and that she\'d like to take some more time with it.\nShe eventually agreed to get it to me the evening of the next day. Hannah\nsuggested that I might not have enough time and asked that Marie submit the\nlatest version at the deadline. She said that if I was able to get Marie my\nupdates by that time, they\'d go in, but otherwise we\'d send what we\'d got.\nI feel like they don\'t trust me and that\'s annoying, but I agreed. </p>\n\n<p> I got Marie the content in plenty of time and she got it in in time.\nShe confirmed this and sent a copy of the finished product to the entire\nteam. </p>\n','2019-09-23 11:40:17','2019-09-23 11:40:17',NULL);
-/*!40000 ALTER TABLE `weeks` ENABLE KEYS */;
+ALTER TABLE `weeks` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+SET TIME_ZONE=@OLD_TIME_ZONE;
 
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+SET SQL_MODE=@OLD_SQL_MODE;
+SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
+SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT;
+SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS;
+SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-09-25  3:00:26
+-- Dump completed on 2026-12-15  1:00:33
