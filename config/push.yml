@@ -1,0 +1,31 @@
+# Native push configuration. See docs/push_notifications.md for setup.
+shared:
+  apple: &apple
+    # Token authentication (.p8 key) from the Apple Developer portal
+    key_id: <%= Rails.application.credentials.dig(:apple_push, :key_id) %>
+    encryption_key: <%= Rails.application.credentials.dig(:apple_push, :encryption_key).to_json %>
+    team_id: <%= Rails.application.credentials.dig(:apple_push, :team_id) %>
+    topic: <%= Rails.application.credentials.dig(:apple_push, :bundle_id) %>
+    application_name: CoLab
+  firebase: &firebase
+    # Firebase service account (FCM HTTP v1)
+    encryption_key: <%= Rails.application.credentials.dig(:firebase, :service_account_json).to_json %>
+    project_id: <%= Rails.application.credentials.dig(:firebase, :project_id) %>
+
+production:
+  apple:
+    <<: *apple
+    environment: production
+  firebase: *firebase
+
+development:
+  apple:
+    <<: *apple
+    environment: development
+  firebase: *firebase
+
+test:
+  apple:
+    <<: *apple
+    environment: development
+  firebase: *firebase
